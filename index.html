@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NISM V-A Prep — Mutual Fund Distributors</title>
+<style>
+  :root{
+    --bg:#0e1726; --bg2:#13203a; --panel:#16243f; --panel2:#1c2d4d;
+    --ink:#eaf0fb; --ink-soft:#9fb0cc; --line:#26385c;
+    --mint:#3dd7a8; --mint-deep:#1f9e76; --gold:#e8b24c;
+    --red:#f0726a; --red-soft:#3a2230; --green:#3dd7a8; --green-soft:#15302b;
+    --shadow:0 18px 48px -22px rgba(0,0,0,.7);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:
+      radial-gradient(1100px 560px at 84% -10%, rgba(61,215,168,.10), transparent 60%),
+      radial-gradient(900px 520px at -5% 8%, rgba(232,178,76,.07), transparent 55%),
+      var(--bg);
+    color:var(--ink);font-family:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+    line-height:1.55;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px 90px;}
+  header{padding:40px 0 22px;border-bottom:1px solid var(--line);}
+  .kick{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11px;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--mint);font-weight:700;margin:0 0 12px;}
+  h1{font-size:clamp(26px,4vw,38px);margin:0 0 8px;font-weight:800;letter-spacing:-.02em;}
+  h1 .e{color:var(--mint);}
+  .sub{color:var(--ink-soft);font-size:16px;margin:0;max-width:64ch;}
+  .stat-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:11px 15px;flex:1;min-width:120px;}
+  .stat .v{font-size:22px;font-weight:800;font-family:ui-monospace,monospace;}
+  .stat .v.good{color:var(--mint);} .stat .v.warn{color:var(--gold);}
+  .stat .l{font-size:11px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.08em;margin-top:2px;}
+  nav.modes{display:flex;gap:6px;margin:26px 0 8px;flex-wrap:wrap;}
+  .mbtn{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--ink-soft);
+    cursor:pointer;font-family:inherit;font-size:13.5px;font-weight:600;padding:11px 18px;border-radius:10px;transition:.16s;}
+  .mbtn:hover{color:var(--ink);border-color:var(--mint-deep);}
+  .mbtn.active{background:linear-gradient(180deg,var(--mint),var(--mint-deep));color:#04201a;border-color:transparent;}
+  .view{display:none;animation:fade .3s ease both;padding-top:26px;}
+  .view.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+  h2{font-size:13px;font-family:ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--mint);margin:0 0 14px;font-weight:700;}
+  .tgrid{display:grid;gap:11px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));}
+  .tcard{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px 17px;cursor:pointer;
+    transition:.16s;box-shadow:var(--shadow);position:relative;overflow:hidden;}
+  .tcard:hover{transform:translateY(-2px);border-color:var(--mint-deep);}
+  .tcard .tn{font-family:ui-monospace,monospace;font-size:11px;color:var(--gold);font-weight:700;}
+  .tcard h3{margin:5px 0 9px;font-size:16.5px;font-weight:700;line-height:1.2;}
+  .tcard .meta{font-size:12px;color:var(--ink-soft);display:flex;justify-content:space-between;align-items:center;}
+  .bar{height:5px;background:var(--bg2);border-radius:4px;margin-top:11px;overflow:hidden;}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--mint-deep));width:0;transition:.4s;}
+  .quizhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:12px;flex-wrap:wrap;}
+  .quizhead .qt{font-size:18px;font-weight:700;}
+  .qcount{font-family:ui-monospace,monospace;font-size:13px;color:var(--ink-soft);}
+  .timer{font-family:ui-monospace,monospace;font-size:15px;font-weight:700;color:var(--gold);
+    background:var(--panel);border:1px solid var(--line);padding:6px 13px;border-radius:9px;}
+  .timer.danger{color:var(--red);border-color:var(--red);}
+  .progress{height:6px;background:var(--bg2);border-radius:5px;margin:12px 0 22px;overflow:hidden;}
+  .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--mint-deep));width:0;transition:.3s;}
+  .qbox{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:24px 22px;box-shadow:var(--shadow);}
+  .qtext{font-size:18px;font-weight:600;line-height:1.45;margin-bottom:18px;}
+  .qtext .qnum{color:var(--mint);font-family:ui-monospace,monospace;font-size:14px;margin-right:8px;}
+  .opts{display:flex;flex-direction:column;gap:10px;}
+  .opt{display:flex;gap:12px;align-items:flex-start;background:var(--panel2);border:1.5px solid var(--line);
+    border-radius:11px;padding:14px 16px;cursor:pointer;transition:.14s;font-size:15px;}
+  .opt:hover{border-color:var(--mint-deep);}
+  .opt .k{flex:none;width:24px;height:24px;border-radius:7px;background:var(--bg2);display:grid;place-items:center;
+    font-family:ui-monospace,monospace;font-weight:700;font-size:13px;color:var(--ink-soft);transition:.14s;}
+  .opt.sel{border-color:var(--mint);background:rgba(61,215,168,.08);}
+  .opt.sel .k{background:var(--mint);color:#04201a;}
+  .opt.correct{border-color:var(--green);background:var(--green-soft);}
+  .opt.correct .k{background:var(--green);color:#04201a;}
+  .opt.wrong{border-color:var(--red);background:var(--red-soft);}
+  .opt.wrong .k{background:var(--red);color:#fff;}
+  .opt.disabled{cursor:default;pointer-events:none;}
+  .explain{margin-top:16px;border-radius:11px;padding:15px 17px;font-size:14.5px;line-height:1.55;display:none;
+    border:1px solid var(--line);background:var(--bg2);}
+  .explain.show{display:block;animation:fade .25s ease both;}
+  .explain .lab{font-family:ui-monospace,monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+    font-weight:700;margin-bottom:6px;display:block;}
+  .explain.ok .lab{color:var(--green);} .explain.no .lab{color:var(--red);}
+  .navrow{display:flex;justify-content:space-between;gap:12px;margin-top:20px;}
+  .btn{appearance:none;border:0;cursor:pointer;font-family:inherit;font-size:14.5px;font-weight:700;
+    padding:13px 26px;border-radius:11px;transition:.16s;}
+  .btn.primary{background:linear-gradient(180deg,var(--mint),var(--mint-deep));color:#04201a;}
+  .btn.primary:hover{filter:brightness(1.08);}
+  .btn.ghost{background:var(--panel);color:var(--ink);border:1px solid var(--line);}
+  .btn.ghost:hover{border-color:var(--mint-deep);}
+  .btn:disabled{opacity:.4;cursor:not-allowed;}
+  .result{text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:34px 26px;box-shadow:var(--shadow);}
+  .scorebig{font-size:60px;font-weight:800;font-family:ui-monospace,monospace;line-height:1;margin:8px 0;}
+  .scorebig.pass{color:var(--mint);} .scorebig.fail{color:var(--red);}
+  .verdict{font-size:20px;font-weight:700;margin:6px 0 4px;}
+  .verdict.pass{color:var(--mint);} .verdict.fail{color:var(--gold);}
+  .rdetail{color:var(--ink-soft);font-size:14.5px;margin-bottom:20px;}
+  .reviewlist{text-align:left;margin-top:24px;}
+  .rev{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--red);
+    border-radius:9px;padding:13px 15px;margin-bottom:9px;font-size:14px;}
+  .rev .rq{font-weight:600;margin-bottom:6px;}
+  .rev .ra{color:var(--ink-soft);}
+  .rev .ra .c{color:var(--mint);font-weight:600;} .rev .ra .y{color:var(--red);font-weight:600;}
+  .mock-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:11px;
+    display:flex;justify-content:space-between;align-items:center;gap:16px;box-shadow:var(--shadow);}
+  .mock-card .mi h3{margin:0 0 4px;font-size:16px;}
+  .mock-card .mi p{margin:0;color:var(--ink-soft);font-size:13px;}
+  .mock-card .badge{font-family:ui-monospace,monospace;font-size:11px;padding:4px 10px;border-radius:20px;font-weight:700;white-space:nowrap;}
+  .badge.done{background:var(--green-soft);color:var(--mint);}
+  .badge.new{background:var(--bg2);color:var(--ink-soft);}
+  .tip{background:rgba(232,178,76,.08);border:1px solid rgba(232,178,76,.3);border-radius:11px;
+    padding:14px 16px;font-size:13.5px;color:var(--ink-soft);margin:18px 0;}
+  .tip b{color:var(--gold);}
+  footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);
+    font-family:ui-monospace,monospace;font-size:11px;color:var(--ink-soft);text-align:center;}
+  @media(max-width:560px){.qbox{padding:18px 15px;}.scorebig{font-size:46px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="kick">Finequs · PaaS · MF Distribution Readiness</p>
+    <h1>NISM V-A — <span class="e">Exam Prep</span></h1>
+    <p class="sub">Mutual Fund Distributors Certification. 100 questions · 2 hours · 50% to pass · no negative marking. 600+ practice questions across 12 topics, plus 10 timed mocks. Progress saves on this device.</p>
+    <div class="stat-row">
+      <div class="stat"><div class="v" id="stTotal">0</div><div class="l">Questions attempted</div></div>
+      <div class="stat"><div class="v good" id="stAcc">—</div><div class="l">Accuracy</div></div>
+      <div class="stat"><div class="v" id="stMock">—</div><div class="l">Best mock score</div></div>
+    </div>
+  </header>
+  <nav class="modes">
+    <button class="mbtn active" data-v="vTopics">Topic Drills</button>
+    <button class="mbtn" data-v="vMocks">Mock Exams</button>
+    <button class="mbtn" data-v="vPlan">15-Day Plan</button>
+  </nav>
+  <section class="view active" id="vTopics">
+    <h2>Drill by syllabus area — 600+ questions</h2>
+    <div class="tgrid" id="topicGrid"></div>
+    <div class="tip"><b>Target 90+:</b> work each topic until you’re consistently above 85–90%. Every wrong answer shows an explanation — read it before moving on. Pair with the official NISM workbook, the source the real questions are drawn from.</div>
+  </section>
+  <section class="view" id="vMocks">
+    <h2>Full timed mock exams — 10 papers</h2>
+    <div id="mockList"></div>
+    <div class="tip"><b>Exam-day simulation:</b> each mock pulls a fresh shuffled set across all topics, timed at the real 100Q/120min ratio. Sit it in one go, no notes. Since you’re aiming for 90+, treat anything below 80% on a mock as a topic to go back and drill.</div>
+  </section>
+  <section class="view" id="vPlan">
+    <h2>Your 15-day run-up</h2>
+    <div class="qbox">
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div><b style="color:var(--mint);">Days 1–8 — Learn.</b><br><span style="color:var(--ink-soft);font-size:14.5px;">~2 topics/day through the NISM workbook, then drill that topic here (aim 85%+). By day 8 you’ve covered the full syllabus once.</span></div>
+        <div><b style="color:var(--mint);">Days 9–12 — Test.</b><br><span style="color:var(--ink-soft);font-size:14.5px;">One or two mocks per day. Review every wrong answer. Watch the four traps: taxation, cut-off timing & NAV applicability, TER/load mechanics, AMFI code of conduct.</span></div>
+        <div><b style="color:var(--mint);">Days 13–14 — Patch gaps.</b><br><span style="color:var(--ink-soft);font-size:14.5px;">Re-drill weak topics until every topic sits above 85%. Re-sit any mock you scored below 80% on.</span></div>
+        <div><b style="color:var(--mint);">Day 15 — Light revision + sit the exam.</b><br><span style="color:var(--ink-soft);font-size:14.5px;">Book your NISM slot now for ~day 12–14 so the date is locked for the July investor update.</span></div>
+      </div>
+    </div>
+    <div class="tip"><b>Book the slot today.</b> NISM V-A runs frequently at test centres and online-proctored. Locking the date removes the only real scheduling risk to your July timeline.</div>
+  </section>
+  <footer>NISM V-A PREP · 600+ PRACTICE QUESTIONS · PAIR WITH THE OFFICIAL NISM WORKBOOK · NOT THE ACTUAL EXAM PAPER</footer>
+</div>
+<script>
+// TOPIC 1 — Investment Landscape (50 Q)
+const T1 = [
+{t:'t1',q:'The primary reason inflation matters to a long-term investor is that it:',o:['Increases nominal returns','Erodes the purchasing power of money over time','Guarantees higher interest rates','Reduces taxes'],a:1,e:'Inflation reduces what each rupee can buy. The investing goal is a positive real (inflation-beating) return.'},
+{t:'t1',q:'Real rate of return is best approximated by:',o:['Nominal return + inflation','Nominal return − inflation','Nominal return × inflation','Inflation − nominal return'],a:1,e:'Real return ≈ nominal return − inflation. It measures the genuine gain in purchasing power.'},
+{t:'t1',q:'Which asset class has historically delivered the best long-term, inflation-beating returns despite higher volatility?',o:['Bank deposits','Equity','Cash','Savings bonds'],a:1,e:'Equity has historically beaten inflation over long horizons, though with greater short-term volatility.'},
+{t:'t1',q:'The power of compounding is maximised by:',o:['Frequent withdrawals','A long horizon with reinvested returns','Short holding periods','Low-return assets'],a:1,e:'Compounding rewards time: the longer returns stay reinvested, the more pronounced the growth.'},
+{t:'t1',q:'Liquidity of an investment means:',o:['Its rate of income','How easily it converts to cash near fair value','Its credit rating','Its tax status'],a:1,e:'Liquidity is the ease and speed of converting to cash without material loss of value.'},
+{t:'t1',q:'Gold as an asset class typically:',o:['Pays regular interest','Generates no regular income but acts as a hedge','Guarantees capital protection','Is a debt instrument'],a:1,e:'Gold pays no interest/dividend; it is used as a store of value and hedge in uncertain times.'},
+{t:'t1',q:'Physical real estate is characterised by:',o:['High liquidity, small ticket','Low liquidity, large ticket, no daily price discovery','Daily NAV','Guaranteed appreciation'],a:1,e:'Real estate is illiquid, large-ticket and lacks daily price discovery — unlike mutual funds.'},
+{t:'t1',q:'A "risk-averse" investor generally prefers:',o:['Maximum equity exposure','Lower-risk assets even at lower returns','Leverage','Concentrated bets'],a:1,e:'Risk-averse investors prioritise capital safety and stability over higher but uncertain returns.'},
+{t:'t1',q:'The trade-off principle in investing states that higher expected returns generally come with:',o:['Lower risk','Higher risk','No risk','Guaranteed outcomes'],a:1,e:'The risk-return trade-off: pursuing higher returns usually means accepting higher risk.'},
+{t:'t1',q:'Which is NOT a financial asset?',o:['Equity shares','Bank deposit','A residential plot of land','Mutual fund units'],a:2,e:'Land is a physical/real asset. Shares, deposits and MF units are financial assets.'},
+{t:'t1',q:'"Wealth" in personal finance is best described as:',o:['Monthly income','Accumulated net worth (assets minus liabilities)','Annual salary','Tax paid'],a:1,e:'Wealth is the stock of net assets accumulated over time, distinct from the flow of income.'},
+{t:'t1',q:'Diversification primarily helps an investor by:',o:['Guaranteeing returns','Reducing the impact of any single investment performing poorly','Eliminating all risk','Increasing fees'],a:1,e:'Diversification spreads risk so a poor outcome in one holding has limited impact on the whole.'},
+{t:'t1',q:'An investor needing money in 6 months for a fixed expense should prioritise:',o:['Equity for growth','Capital safety and liquidity','Maximum risk','Illiquid assets'],a:1,e:'Short horizons demand safety and liquidity; equity volatility is inappropriate for near-term needs.'},
+{t:'t1',q:'Nominal return of 9% with inflation of 6% gives a real return of approximately:',o:['15%','3%','54%','-3%'],a:1,e:'Real return ≈ 9% − 6% = 3%. Purchasing power grew by roughly 3%.'},
+{t:'t1',q:'A key reason equity tends to beat inflation long-term is that companies can:',o:['Print money','Raise prices and grow earnings with the economy','Avoid all risk','Guarantee dividends'],a:1,e:'Businesses can pass on rising costs and grow earnings, so equity value tends to track/exceed inflation over time.'},
+{t:'t1',q:'The "time value of money" concept implies that a rupee today is:',o:['Worth less than a rupee tomorrow','Worth more than a rupee in the future','Equal to a future rupee','Worthless'],a:1,e:'A rupee today can be invested to grow, so it is worth more than the same rupee received later.'},
+{t:'t1',q:'Which investor is best suited to higher equity allocation?',o:['Retiree needing income next year','Young earner with a 20-year horizon','Someone saving for next month','A risk-averse near-retiree'],a:1,e:'Long horizon and stable income let a young investor ride out volatility for higher long-term growth.'},
+{t:'t1',q:'Fixed deposits are best described as:',o:['High-growth, high-risk','Capital-stable with returns that may struggle to beat inflation after tax','Equity-linked','Tax-free'],a:1,e:'FDs offer capital stability but post-tax returns often barely beat or trail inflation.'},
+{t:'t1',q:'Currency (cash) held idle is exposed primarily to:',o:['Market risk','Inflation risk (loss of purchasing power)','Credit risk','Liquidity risk'],a:1,e:'Idle cash loses real value to inflation over time, even though it has no market or credit risk.'},
+{t:'t1',q:'An investment objective should ideally be:',o:['Vague and flexible','Specific, measurable and time-bound (goal-based)','Based only on tips','Identical for everyone'],a:1,e:'Goal-based objectives (amount, timeframe, purpose) guide suitable asset choices.'},
+{t:'t1',q:'"Capital appreciation" refers to:',o:['Regular interest income','Growth in the market value of an investment','A dividend payout','A tax refund'],a:1,e:'Capital appreciation is the rise in an asset\'s price/value over time, realised on sale.'},
+{t:'t1',q:'Which goal has the LONGEST typical horizon?',o:['Buying a phone','Annual vacation','Retirement corpus','Emergency fund'],a:2,e:'Retirement is usually the longest-horizon goal, often decades away, favouring growth assets.'},
+{t:'t1',q:'A balanced approach to risk and return is typically achieved through:',o:['Single-asset concentration','Diversified asset allocation','Avoiding all equity','Borrowing to invest'],a:1,e:'Spreading across asset classes balances growth potential against stability.'},
+{t:'t1',q:'Post-tax return is important because:',o:['Tax never affects returns','What the investor keeps after tax is the true return','Only gross return matters','Tax increases returns'],a:1,e:'Investors spend post-tax money; comparing investments on a post-tax basis is what counts.'},
+{t:'t1',q:'Equity investing is generally unsuitable for which horizon?',o:['10+ years','7 years','Less than 1 year','5 years'],a:2,e:'Short horizons (<1 year) cannot absorb equity volatility, risking capital loss at exit.'},
+{t:'t1',q:'The main benefit of starting to invest early is:',o:['Lower taxes immediately','A longer compounding runway','Guaranteed higher returns','Avoiding KYC'],a:1,e:'Early starts give compounding more time, dramatically increasing the final corpus.'},
+{t:'t1',q:'Which statement about risk is correct?',o:['Higher risk always means higher actual returns','Risk is the uncertainty/variability of returns','Risk can be fully eliminated','Equity has no risk'],a:1,e:'Risk is the uncertainty around outcomes; higher risk offers higher *expected* (not guaranteed) returns.'},
+{t:'t1',q:'A goal 3 years away is best matched with:',o:['Aggressive small-cap equity','A more conservative/short-duration mix','100% equity','Illiquid real estate'],a:1,e:'A 3-year horizon favours lower-volatility, more liquid options to protect the goal amount.'},
+{t:'t1',q:'Asset classes are broadly categorised as:',o:['Only equity and gold','Equity, debt, real estate, gold/commodities, cash','Only debt and cash','Only mutual funds'],a:1,e:'The major asset classes are equity, debt/fixed income, real estate, gold/commodities, and cash.'},
+{t:'t1',q:'"Negative real return" occurs when:',o:['Nominal return exceeds inflation','Inflation exceeds the nominal return','There is no inflation','Returns are tax-free'],a:1,e:'If inflation is higher than the nominal return, purchasing power falls — a negative real return.'},
+{t:'t1',q:'Which is a reason households increasingly choose mutual funds over direct stock picking?',o:['Guaranteed returns','Professional management and diversification at low cost','No risk','Tax exemption'],a:1,e:'Mutual funds give access to professional management and diversification even with small amounts.'},
+{t:'t1',q:'Income-generating assets include:',o:['Gold bars','Bonds and dividend-paying instruments','Vacant land','Cash under a mattress'],a:1,e:'Bonds (interest) and dividend stocks generate income; gold and idle cash do not.'},
+{t:'t1',q:'For a goal with a fixed future cost, the biggest threat is:',o:['Too much liquidity','Inflation raising the cost and/or capital loss near the goal','Diversification','Compounding'],a:1,e:'Inflation can raise the goal\'s cost while a poorly-timed capital loss can leave a shortfall.'},
+{t:'t1',q:'The investment horizon refers to:',o:['The current interest rate','The length of time until the money is needed','The fund\'s expense ratio','The tax slab'],a:1,e:'Horizon is the time until the funds are required; it drives suitable asset allocation.'},
+{t:'t1',q:'Which is true of higher-risk assets over the long run?',o:['They always lose money','They tend to offer higher returns but with greater volatility','They are illegal','They never recover'],a:1,e:'Over long periods, higher-risk assets like equity have tended to reward investors who tolerate volatility.'},
+{t:'t1',q:'An emergency fund should primarily be:',o:['Invested in small-cap equity','Highly liquid and capital-stable','Locked in for 5 years','In real estate'],a:1,e:'Emergency funds need instant access and stable value — liquid, low-risk instruments.'},
+{t:'t1',q:'The difference between saving and investing is that investing:',o:['Has no risk','Aims to grow money by accepting some risk for higher returns','Always loses money','Avoids all returns'],a:1,e:'Saving preserves money safely; investing seeks growth by taking on calculated risk.'},
+{t:'t1',q:'Why might a fixed deposit be a poor choice for a 20-year retirement goal?',o:['It is illegal','Its returns may not outpace inflation over decades, eroding real growth','It has too much risk','It is illiquid'],a:1,e:'Over decades, FD returns often lag inflation, producing weak real growth versus equity.'},
+{t:'t1',q:'A diversified portfolio reduces:',o:['Expected return to zero','Unsystematic (company/asset-specific) risk','Inflation','Taxes'],a:1,e:'Diversification reduces specific (unsystematic) risk; market-wide (systematic) risk remains.'},
+{t:'t1',q:'Which factor does NOT directly influence an investor\'s asset allocation?',o:['Risk appetite','Time horizon','Financial goals','The fund manager\'s salary'],a:3,e:'Allocation depends on the investor\'s risk appetite, horizon and goals — not the manager\'s pay.'},
+{t:'t1',q:'"Systematic risk" refers to risk that is:',o:['Specific to one company','Market-wide and cannot be diversified away','Eliminated by buying one stock','Zero for equity'],a:1,e:'Systematic (market) risk affects the whole market and cannot be removed by diversification.'},
+{t:'t1',q:'The single most powerful lever a young investor controls for wealth creation is:',o:['Picking the hottest stock','Time in the market (starting early and staying invested)','Timing the market','Avoiding all equity'],a:1,e:'Time in the market, via compounding, generally beats trying to time the market.'},
+{t:'t1',q:'Which best reflects "purchasing power"?',o:['The number of rupees you hold','The quantity of goods/services your money can buy','Your credit score','Your tax rate'],a:1,e:'Purchasing power is what your money can actually buy, which inflation erodes over time.'},
+{t:'t1',q:'A conservative investor nearing a goal should:',o:['Increase equity sharply','Shift towards safer, more liquid assets to protect the corpus','Take on leverage','Concentrate in one stock'],a:1,e:'As a goal nears, de-risking into stable, liquid assets protects accumulated gains.'},
+{t:'t1',q:'Which is a real (physical) asset?',o:['A bond','Gold jewellery','A mutual fund unit','A fixed deposit'],a:1,e:'Gold is a physical/real asset; bonds, MF units and FDs are financial assets.'},
+{t:'t1',q:'Over a 15-year horizon, an equity mutual fund SIP primarily benefits from:',o:['Guaranteed capital protection','Compounding and rupee-cost averaging through market cycles','No risk','Fixed returns'],a:1,e:'Long SIPs harness compounding and average the cost across cycles, smoothing volatility.'},
+{t:'t1',q:'Why is "goal-based investing" recommended?',o:['It removes all risk','It aligns each investment with a specific purpose, amount and timeframe','It guarantees returns','It avoids taxes'],a:1,e:'Goal-based investing matches the right asset to each goal\'s horizon and risk needs.'},
+{t:'t1',q:'Which is the LEAST liquid?',o:['Liquid mutual fund','Savings account','Residential property','Equity shares of a listed company'],a:2,e:'Property is the least liquid — selling takes time and may involve price concessions.'},
+{t:'t1',q:'Inflation of 7% will roughly halve the purchasing power of money in about:',o:['2 years','10 years','50 years','100 years'],a:1,e:'By the rule of 72: 72 ÷ 7 ≈ 10 years for purchasing power to halve at 7% inflation.'},
+{t:'t1',q:'The fundamental purpose of investing is to:',o:['Avoid banks','Grow wealth to meet future goals while managing risk','Pay more tax','Hold idle cash'],a:1,e:'Investing puts money to work to build wealth for future goals within one\'s risk tolerance.'},
+];
+
+// TOPIC 2 — Concept & Role of Mutual Funds (50 Q)
+const T2 = [
+{t:'t2',q:'A mutual fund is a vehicle that:',o:['Lends money to companies','Pools money from many investors to invest per a stated objective','Guarantees fixed returns','Is a government deposit'],a:1,e:'A mutual fund pools investor money and invests it per a pre-stated objective; investors share returns and risks proportionately.'},
+{t:'t2',q:'An investor\'s stake in a mutual fund scheme is represented by:',o:['Shares','Units','Bonds','Debentures'],a:1,e:'Investors hold units; NAV per unit reflects the per-unit value of the scheme\'s portfolio.'},
+{t:'t2',q:'"Mark to market" means valuing the portfolio at:',o:['Cost price','Current market price','Face value','Redemption value only'],a:1,e:'Holdings are valued at current market prices daily so NAV reflects up-to-date value.'},
+{t:'t2',q:'A key advantage of mutual funds for small investors is:',o:['Guaranteed returns','Professional management and diversification at low ticket size','Zero risk','Assured dividends'],a:1,e:'Mutual funds provide professional management, diversification, liquidity and scale — even with small amounts.'},
+{t:'t2',q:'A disadvantage of mutual funds is:',o:['They cannot be redeemed','Lack of control over individual security selection','They are illegal','They never charge fees'],a:1,e:'Investors delegate security selection to the manager, giving up direct control.'},
+{t:'t2',q:'Open-ended schemes:',o:['Have fixed maturity','Continuously offer purchase and redemption at NAV-based prices','Trade only on exchanges','Do not publish NAV'],a:1,e:'Open-ended schemes allow ongoing purchase/redemption at NAV-related prices, giving high liquidity.'},
+{t:'t2',q:'Close-ended schemes:',o:['Allow continuous sale/repurchase','Have fixed maturity with units listed for exchange trading','Have no NAV','Have unlimited tenure'],a:1,e:'Close-ended schemes have a fixed maturity; liquidity comes via exchange listing or at maturity.'},
+{t:'t2',q:'Economies of scale in mutual funds mean:',o:['Higher per-investor costs','Lower transaction costs spread across many investors','No costs at all','Higher taxes'],a:1,e:'Pooling spreads fixed costs across many investors, lowering per-unit transaction costs.'},
+{t:'t2',q:'The NAV of an open-ended scheme is typically published:',o:['Once a year','Every business day','Only at maturity','Never'],a:1,e:'Open-ended scheme NAVs are computed and published each business day.'},
+{t:'t2',q:'Which is NOT a benefit of mutual funds?',o:['Diversification','Professional management','Guaranteed principal protection','Liquidity (open-ended)'],a:2,e:'Mutual funds do not guarantee principal; returns and capital are subject to market risk.'},
+{t:'t2',q:'An "Interval fund" is:',o:['Always open','A scheme open for purchase/redemption only during specified intervals','A close-ended scheme that never opens','An equity-only scheme'],a:1,e:'Interval funds combine features of open and close-ended schemes, transacting only in defined intervals.'},
+{t:'t2',q:'In a mutual fund, returns to investors come from:',o:['A fixed coupon only','Capital gains, dividends/interest from the portfolio, less expenses','Government subsidy','The distributor'],a:1,e:'Investor returns derive from the portfolio\'s capital appreciation and income, net of scheme expenses.'},
+{t:'t2',q:'Diversification within a mutual fund reduces:',o:['Market-wide risk entirely','Risk specific to individual securities','Inflation','All risk'],a:1,e:'Holding many securities reduces security-specific (unsystematic) risk, not market-wide risk.'},
+{t:'t2',q:'"Affordability" as a mutual fund benefit means:',o:['Funds are free','Investors can start with small amounts (e.g. via SIP)','No expense ratio','Guaranteed returns'],a:1,e:'Investors can access professional management with small amounts, e.g. SIPs from a few hundred rupees.'},
+{t:'t2',q:'Liquidity in open-ended schemes is provided by:',o:['Exchange trading only','The AMC standing ready to repurchase units at NAV-based prices','The government','The custodian'],a:1,e:'Open-ended schemes repurchase units from investors at NAV-related prices, providing liquidity.'},
+{t:'t2',q:'Transparency in mutual funds is supported by:',o:['Secret portfolios','Regular disclosure of NAV, portfolio and expenses','No reporting','One-time disclosure only'],a:1,e:'Regulations require regular disclosure of NAV, portfolio holdings, and expenses to investors.'},
+{t:'t2',q:'A mutual fund unit\'s value rises when:',o:['Expenses rise','The underlying portfolio appreciates in value','More units are issued','The face value changes'],a:1,e:'NAV rises when the market value of the portfolio increases (net of expenses).'},
+{t:'t2',q:'Which best describes "pooling" in a mutual fund?',o:['One investor\'s money','Combining many investors\' money into a single corpus','Lending to one company','A bank deposit'],a:1,e:'Pooling aggregates many investors\' contributions into one corpus managed collectively.'},
+{t:'t2',q:'Professional management in mutual funds means:',o:['Investors pick stocks themselves','A qualified fund manager makes investment decisions','The government invests','No decisions are made'],a:1,e:'A professional fund manager and team research and select securities on investors\' behalf.'},
+{t:'t2',q:'Which statement is FALSE?',o:['Open-ended funds offer high liquidity','Close-ended funds have fixed maturity','Mutual funds guarantee returns','NAV reflects portfolio value'],a:2,e:'Mutual funds never guarantee returns — they are subject to market risk.'},
+{t:'t2',q:'The corpus of a mutual fund scheme is also called its:',o:['NAV','Assets Under Management (AUM)','Expense ratio','Load'],a:1,e:'AUM is the total market value of assets the scheme manages.'},
+{t:'t2',q:'A scheme\'s investment objective is found in the:',o:['Bank passbook','Scheme Information Document (SID)','Income tax return','Custodian agreement'],a:1,e:'The SID states the objective, strategy, risks and other key scheme details.'},
+{t:'t2',q:'Why do mutual funds suit investors lacking time or expertise?',o:['They are risk-free','They delegate research and management to professionals','They avoid taxes','They guarantee profits'],a:1,e:'Investors without time/skill can rely on professional management and built-in diversification.'},
+{t:'t2',q:'Units of an open-ended scheme are bought and sold at prices based on:',o:['Face value','NAV (plus/minus applicable loads)','Market gossip','Fixed list price'],a:1,e:'Transactions occur at NAV-based prices, adjusted for any applicable exit load.'},
+{t:'t2',q:'The "expense ratio" of a fund:',o:['Adds to investor returns','Is charged to the scheme and reduces investor returns','Is paid by the government','Does not exist'],a:1,e:'Expenses are deducted from scheme assets, reducing net returns to investors.'},
+{t:'t2',q:'A close-ended scheme provides liquidity primarily via:',o:['Daily redemption with the AMC','Listing and trading on a stock exchange','The custodian','Bank withdrawal'],a:1,e:'Since the AMC does not repurchase daily, investors trade close-ended units on the exchange.'},
+{t:'t2',q:'Which is a feature of mutual funds, NOT of direct equity?',o:['Market risk','Built-in diversification across many securities','Possibility of loss','Need for a demat account in all cases'],a:1,e:'A single mutual fund unit gives instant diversification across many securities.'},
+{t:'t2',q:'"Variety" as a mutual fund benefit refers to:',o:['Only one scheme type','A wide range of schemes for different goals and risk profiles','No choice','Only equity funds'],a:1,e:'The industry offers many scheme types (equity, debt, hybrid, etc.) to match varied needs.'},
+{t:'t2',q:'The NAV per unit is the:',o:['Face value','Per-unit market value of the scheme\'s net assets','Exit load','Total AUM'],a:1,e:'NAV per unit = net assets ÷ units outstanding; it is the per-unit value.'},
+{t:'t2',q:'Investors in the same scheme on the same day get units at:',o:['Different prices','The same NAV-based price','Random prices','Face value'],a:1,e:'All investors transacting at the same applicable NAV get the same price per unit.'},
+{t:'t2',q:'Which is true about risk in mutual funds?',o:['They are risk-free','Returns and capital are subject to market risk','Only debt funds have risk','Risk is borne by the AMC'],a:1,e:'All mutual funds carry market risk; investors bear it, not the AMC.'},
+{t:'t2',q:'A scheme\'s "portfolio" refers to:',o:['Its expense ratio','The collection of securities it holds','Its distributor list','Its NAV history'],a:1,e:'The portfolio is the set of securities (stocks, bonds, etc.) the scheme owns.'},
+{t:'t2',q:'Mutual funds democratise investing by:',o:['Restricting access to the wealthy','Giving small investors access to professionally managed, diversified portfolios','Requiring large minimums','Excluding retail investors'],a:1,e:'They open professional, diversified investing to small retail investors at low entry points.'},
+{t:'t2',q:'Which scheme type is most liquid for an investor?',o:['Close-ended at issue','Open-ended','Interval fund outside intervals','None'],a:1,e:'Open-ended schemes allow redemption any business day, offering the highest liquidity.'},
+{t:'t2',q:'A mutual fund\'s returns are NOT:',o:['Subject to market risk','Affected by expenses','Guaranteed','Variable'],a:2,e:'Mutual fund returns are never guaranteed; they vary with market performance.'},
+{t:'t2',q:'The chief regulator-mandated document detailing a scheme is the:',o:['Annual report only','SID/SAI/KIM offer document set','Bank statement','Trust deed'],a:1,e:'The SID, SAI and KIM together form the offer document set disclosing scheme details.'},
+{t:'t2',q:'Which best captures "diversification"?',o:['Putting all money in one stock','Spreading investments across many securities/sectors','Avoiding investing','Buying only one bond'],a:1,e:'Diversification spreads risk across many holdings so no single one dominates the outcome.'},
+{t:'t2',q:'The unit capital of an open-ended scheme:',o:['Is fixed','Changes as investors buy and redeem units','Never changes','Equals the NAV'],a:1,e:'Open-ended unit capital expands with purchases and shrinks with redemptions.'},
+{t:'t2',q:'A scheme that invests across market caps and sectors offers:',o:['Concentration risk','Broad diversification','No diversification','Guaranteed returns'],a:1,e:'Investing across caps and sectors spreads risk widely, a core mutual fund benefit.'},
+{t:'t2',q:'Which is an advantage unique to open-ended funds?',o:['Fixed maturity','Anytime liquidity at NAV-based prices','Exchange-only trading','No NAV'],a:1,e:'Open-ended funds let investors enter/exit any business day at NAV-related prices.'},
+{t:'t2',q:'Mutual fund returns over time depend MOST on:',o:['The distributor','The performance of the underlying portfolio','The colour of the brochure','The face value'],a:1,e:'Ultimately, returns reflect how the scheme\'s underlying securities perform, net of costs.'},
+{t:'t2',q:'"Convenience" as a mutual fund benefit includes:',o:['Manual paper records only','Easy online transactions, SIPs, statements and switches','No servicing','One-time investment only'],a:1,e:'Modern mutual funds offer convenient online transactions, systematic plans and consolidated statements.'},
+{t:'t2',q:'A scheme\'s objective being "long-term capital appreciation" suggests it is likely:',o:['A liquid fund','An equity-oriented fund','A overnight fund','A guaranteed product'],a:1,e:'Capital appreciation over the long term points to equity-oriented investing.'},
+{t:'t2',q:'Why might an investor prefer a debt fund over a single bond?',o:['Higher guaranteed coupon','Diversification across many issuers and professional management','No risk','Tax exemption'],a:1,e:'A debt fund spreads credit risk across issuers and is professionally managed, unlike a single bond.'},
+{t:'t2',q:'Which is TRUE of mutual fund liquidity?',o:['All schemes are equally liquid','Open-ended schemes are generally more liquid than close-ended','Close-ended funds redeem daily','Liquid funds have lock-ins'],a:1,e:'Open-ended schemes offer daily liquidity; close-ended ones rely on exchange trading.'},
+{t:'t2',q:'The investor in a growth-option scheme realises returns:',o:['As regular payouts','As capital appreciation on redemption (no interim payout)','Never','Only as dividends'],a:1,e:'Growth option reinvests gains; returns accrue as NAV appreciation, realised on redemption.'},
+{t:'t2',q:'A mutual fund cannot:',o:['Lose value','Guarantee a fixed return to investors','Hold equity','Charge expenses'],a:1,e:'Mutual funds cannot guarantee returns; outcomes depend on market performance.'},
+{t:'t2',q:'Which is the correct order of value flow to an investor?',o:['Distributor → investor','Portfolio performance → NAV change → investor returns','Government → investor','Custodian → investor'],a:1,e:'Portfolio performance drives NAV, which determines investor returns on their units.'},
+{t:'t2',q:'Pooling and professional management together enable:',o:['Risk-free investing','Cost-efficient access to diversified, expertly managed portfolios','Tax evasion','Guaranteed profits'],a:1,e:'Pooling plus expertise gives small investors efficient, diversified, managed exposure.'},
+{t:'t2',q:'The defining promise a mutual fund CAN make is:',o:['Guaranteed returns','To invest per the stated objective and disclose performance transparently','Zero risk','Fixed income forever'],a:1,e:'A mutual fund commits to its stated mandate and transparency — not to specific returns.'},
+];
+
+// TOPIC 3 — Legal Structure of Mutual Funds in India (50 Q)
+const T3 = [
+{t:'t3',q:'A mutual fund in India is constituted as a:',o:['Company','Trust','Partnership','Cooperative'],a:1,e:'Indian mutual funds are set up as trusts under the Indian Trusts Act, with a sponsor, trustees and AMC.'},
+{t:'t3',q:'The Sponsor of a mutual fund is analogous to a:',o:['Auditor','Promoter','Distributor','Custodian'],a:1,e:'The sponsor is like a company promoter — it establishes the fund and appoints trustees and the AMC.'},
+{t:'t3',q:'Day-to-day investment management is performed by the:',o:['Trustees','AMC','Custodian','RTA'],a:1,e:'The AMC manages schemes and makes investment decisions under trustee oversight and SEBI rules.'},
+{t:'t3',q:'Trustees primarily:',o:['Manage the portfolio','Hold fund property in trust and oversee the AMC for investors','Distribute units','Keep custody of securities'],a:1,e:'Trustees hold fund property for unit-holders and supervise the AMC to protect investor interest.'},
+{t:'t3',q:'At least two-thirds of trustees must be:',o:['AMC employees','Independent of the sponsor','Sponsor nominees','Chartered Accountants'],a:1,e:'Two-thirds of trustees must be independent — a governance safeguard for unit-holders.'},
+{t:'t3',q:'The custodian is responsible for:',o:['Investment decisions','Safekeeping of the scheme\'s securities','Marketing','Computing expenses'],a:1,e:'The custodian safekeeps securities and handles settlement, independent of the AMC.'},
+{t:'t3',q:'The RTA handles:',o:['Portfolio management','Investor records, transactions and servicing','Trustee appointments','Custody'],a:1,e:'RTAs (e.g. CAMS, KFintech) maintain unit-holder records and process transactions.'},
+{t:'t3',q:'At least what proportion of AMC directors must be independent?',o:['25%','One-third','50%','75%'],a:2,e:'A minimum of 50% of AMC directors must be independent for governance.'},
+{t:'t3',q:'The sponsor must contribute at least what percentage of the AMC\'s net worth (broadly)?',o:['10%','25%','40%','100%'],a:2,e:'SEBI norms require the sponsor to hold a minimum stake (commonly 40%) in the AMC, subject to current rules.'},
+{t:'t3',q:'The trust deed of a mutual fund is executed between the:',o:['AMC and custodian','Sponsor and the trustees','Investor and AMC','RTA and SEBI'],a:1,e:'The trust deed, between sponsor and trustees, establishes the trust and trustee responsibilities.'},
+{t:'t3',q:'The investment management agreement is between the:',o:['Trustees and the AMC','Sponsor and custodian','Investor and RTA','SEBI and AMC'],a:0,e:'The trustees appoint the AMC via an investment management agreement to manage the schemes.'},
+{t:'t3',q:'Which entity actually owns the scheme\'s assets in trust for investors?',o:['The AMC','The trust (held by trustees) for the benefit of unit-holders','The sponsor','The custodian'],a:1,e:'Assets belong to the trust, held by trustees for the benefit of unit-holders, not the AMC.'},
+{t:'t3',q:'A key reason for the three-tier (sponsor/trustee/AMC) structure is:',o:['To increase fees','Checks and balances to protect investors','To avoid regulation','To guarantee returns'],a:1,e:'Separating roles creates checks and balances, safeguarding unit-holder interests.'},
+{t:'t3',q:'The AMC earns its revenue mainly from:',o:['Exit loads','Management fees charged to the schemes','Custody fees','Government grants'],a:1,e:'The AMC earns management fees (within SEBI TER limits) for managing the schemes.'},
+{t:'t3',q:'Who appoints the AMC and the custodian?',o:['Investors','The trustees','SEBI','The RTA'],a:1,e:'Trustees appoint the AMC and custodian and oversee their functioning.'},
+{t:'t3',q:'SEBI registration of a mutual fund is granted to the:',o:['AMC','Mutual fund (trust)','Custodian','Distributor'],a:1,e:'The mutual fund (the trust) is registered with SEBI; the AMC is separately approved to manage it.'},
+{t:'t3',q:'Which entity is independent of the AMC and holds securities?',o:['RTA','Custodian','Sponsor','Distributor'],a:1,e:'The custodian independently holds the scheme\'s securities, separating custody from management.'},
+{t:'t3',q:'The trustees report to / are accountable under the supervision of:',o:['The AMC','SEBI','The distributor','The investor directly'],a:1,e:'Trustees are accountable to SEBI and must ensure the fund is run per regulations.'},
+{t:'t3',q:'A sponsor must have a sound track record, generally meaning:',o:['1 year in business','At least 5 years in financial services with profits','No track record needed','Only large size'],a:1,e:'SEBI requires the sponsor to have a sound track record (commonly 5 years, profitability) in financial services.'},
+{t:'t3',q:'The "fund" and the "AMC" are:',o:['The same entity','Separate entities with distinct roles','Both custodians','Both distributors'],a:1,e:'The fund (trust) and the AMC are separate; the AMC merely manages the fund\'s schemes.'},
+{t:'t3',q:'Which of these protects investors if the AMC underperforms its duties?',o:['No oversight exists','Trustee oversight and SEBI regulation','The distributor','The custodian alone'],a:1,e:'Trustees and SEBI supervise the AMC, providing investor protection.'},
+{t:'t3',q:'The custodian is registered with:',o:['AMFI','SEBI','RBI','IRDAI'],a:1,e:'Custodians are registered with and regulated by SEBI.'},
+{t:'t3',q:'The Registrar and Transfer Agent processes:',o:['Investment trades','Purchases, redemptions, switches and unit-holder servicing','Custody','Audit'],a:1,e:'The RTA executes investor transactions and maintains records and servicing.'},
+{t:'t3',q:'The Board of Trustees can be constituted as:',o:['Only individuals','A Board of individual trustees or a Trustee Company','Only a company','The AMC itself'],a:1,e:'Trustees may be a board of individuals or a trustee company; either way, independence rules apply.'},
+{t:'t3',q:'Who is ultimately responsible for ensuring the AMC complies with regulations?',o:['The distributor','The trustees','The investor','The custodian'],a:1,e:'Trustees bear primary responsibility for ensuring the AMC operates within the rules.'},
+{t:'t3',q:'The AMC must have a minimum net worth (broadly) of:',o:['₹10 crore','₹50 crore','₹100 crore','₹1 crore'],a:1,e:'SEBI mandates a minimum AMC net worth (commonly ₹50 crore) to ensure financial soundness.'},
+{t:'t3',q:'Which statement is TRUE?',o:['The AMC owns scheme assets','The trust owns scheme assets for unit-holders','The custodian owns assets','The sponsor owns assets'],a:1,e:'Scheme assets belong to the trust, held for unit-holders — never to the AMC or sponsor.'},
+{t:'t3',q:'The independence requirement for trustees and AMC directors exists to:',o:['Reduce returns','Mitigate conflicts of interest and protect investors','Avoid taxes','Increase fees'],a:1,e:'Independence reduces conflicts of interest between the sponsor/AMC and unit-holders.'},
+{t:'t3',q:'A scheme\'s NAV is computed by the:',o:['Investor','AMC (with valuation per SEBI norms), often via RTA/fund accountant','Distributor','SEBI'],a:1,e:'The AMC/fund accountant computes NAV using SEBI valuation norms; the RTA supports records.'},
+{t:'t3',q:'Which entity markets the schemes and earns commission?',o:['Custodian','Distributor','Trustee','RTA'],a:1,e:'Distributors market schemes and earn commission; this role is separate from custody/management.'},
+{t:'t3',q:'The trust deed and IMA together define:',o:['Only fees','The legal relationships and responsibilities among sponsor, trustees and AMC','The NAV','The exit load'],a:1,e:'These documents establish the structure and duties of each entity in the mutual fund.'},
+{t:'t3',q:'The sponsor\'s minimum contribution ensures:',o:['Higher returns','It has "skin in the game" and financial commitment','No risk','Lower fees'],a:1,e:'A minimum sponsor stake aligns the sponsor\'s interest with the fund\'s sound functioning.'},
+{t:'t3',q:'Who can remove the AMC if it fails in its duties?',o:['The distributor','The trustees (with regulatory process)','The investor unilaterally','The custodian'],a:1,e:'Trustees, under the regulatory framework, can take action including terminating the AMC.'},
+{t:'t3',q:'SEBI (Mutual Funds) Regulations were notified in:',o:['1992','1996','2005','2013'],a:1,e:'The SEBI (Mutual Funds) Regulations, 1996 govern the structure and conduct of mutual funds.'},
+{t:'t3',q:'The role separation in a mutual fund mainly delivers:',o:['Guaranteed returns','Governance, accountability and investor protection','Tax savings','Lower NAV'],a:1,e:'Separating sponsor, trustee, AMC and custodian builds governance and protects investors.'},
+{t:'t3',q:'Unit-holders\' interests are represented and protected primarily by the:',o:['Sponsor','Trustees','Distributor','RTA'],a:1,e:'Trustees act as guardians of unit-holders\' interests, overseeing the AMC.'},
+{t:'t3',q:'Which is NOT a constituent of the mutual fund structure?',o:['Sponsor','Trustees','AMC','Stock exchange'],a:3,e:'The structure comprises sponsor, trustees, AMC, custodian and RTA — not the exchange.'},
+{t:'t3',q:'The custodian and RTA exist to:',o:['Manage investments','Provide independent operational support (custody and record-keeping)','Market schemes','Set NAV policy'],a:1,e:'They provide operational independence — custody of assets and investor record-keeping.'},
+{t:'t3',q:'A scheme\'s assets are kept separate from the AMC\'s own assets to:',o:['Increase fees','Protect investors if the AMC faces financial trouble','Reduce returns','Avoid disclosure'],a:1,e:'Segregation ensures scheme assets are ring-fenced from the AMC\'s own liabilities.'},
+{t:'t3',q:'The AMC operates under the supervision of:',o:['Only the investor','The trustees and SEBI','The distributor','The custodian'],a:1,e:'Trustees and SEBI supervise the AMC\'s conduct and compliance.'},
+{t:'t3',q:'Which document gives the investor the most scheme-specific detail?',o:['Trust deed','Scheme Information Document (SID)','IMA','Custody agreement'],a:1,e:'The SID details the scheme objective, strategy, risks, loads and other specifics for investors.'},
+{t:'t3',q:'The Statement of Additional Information (SAI) contains:',o:['Scheme-specific objective only','Statutory and fund-house-level information supplementing the SID','The NAV','The exit load only'],a:1,e:'The SAI carries fund-house and statutory details, supplementing the scheme-specific SID.'},
+{t:'t3',q:'The Key Information Memorandum (KIM) is:',o:['A full legal contract','An abridged document summarising key scheme features for investors','The trust deed','The audit report'],a:1,e:'The KIM is a concise summary of essential scheme information, accompanying the application form.'},
+{t:'t3',q:'Who bears the investment risk in a mutual fund?',o:['The AMC','The unit-holders (investors)','The trustees','The custodian'],a:1,e:'Investors bear the market risk; the AMC manages but does not guarantee outcomes.'},
+{t:'t3',q:'The AMC\'s investment decisions must align with:',o:['The distributor\'s preference','The scheme\'s stated objective and SEBI norms','The custodian\'s view','The investor\'s daily instruction'],a:1,e:'The AMC must invest per the scheme objective and within regulatory limits.'},
+{t:'t3',q:'Which entity is registered with SEBI to provide custodial services?',o:['Distributor','Custodian','RTA only','Sponsor'],a:1,e:'Custodians are SEBI-registered entities providing safekeeping and settlement services.'},
+{t:'t3',q:'A change in the fundamental attributes of a scheme requires:',o:['No disclosure','Notice to unit-holders and an exit option without exit load','Only AMC approval','Distributor approval'],a:1,e:'Fundamental attribute changes require unit-holder notice and a load-free exit window.'},
+{t:'t3',q:'The primary statutory regulator overseeing this entire structure is:',o:['RBI','SEBI','IRDAI','AMFI'],a:1,e:'SEBI regulates the entire mutual fund structure and its constituents.'},
+{t:'t3',q:'Trustees must ensure the AMC has systems to:',o:['Maximise its own profit','Manage schemes prudently and protect unit-holders','Avoid disclosure','Increase loads'],a:1,e:'Trustees ensure the AMC has adequate systems and acts in unit-holders\' interest.'},
+{t:'t3',q:'The separation of the custodian from the AMC ensures:',o:['Higher fees','Assets are independently safeguarded','Faster trades only','No regulation'],a:1,e:'Independent custody protects scheme assets and reduces the risk of misuse.'},
+{t:'t3',q:'The overall design of the Indian mutual fund structure prioritises:',o:['AMC profits','Investor protection through checks, balances and disclosure','Tax avoidance','Guaranteed returns'],a:1,e:'The structure is built around investor protection via role separation, oversight and transparency.'},
+];
+
+// TOPIC 4 — Legal & Regulatory Framework (50 Q)
+const T4 = [
+{t:'t4',q:'The primary regulator of mutual funds in India is:',o:['RBI','SEBI','IRDAI','AMFI'],a:1,e:'SEBI regulates mutual funds under the SEBI (Mutual Funds) Regulations, 1996.'},
+{t:'t4',q:'AMFI is:',o:['A statutory regulator','An industry body / SRO-like association','A stock exchange','A rating agency'],a:1,e:'AMFI is the industry association promoting standards and a code of conduct — not a statutory regulator.'},
+{t:'t4',q:'The ARN is required by:',o:['Investors','MF distributors','Trustees only','Custodians'],a:1,e:'Distributors must obtain an ARN from AMFI (after NISM V-A); their sales staff get EUINs.'},
+{t:'t4',q:'To obtain an ARN, an individual must:',o:['Hold a finance degree','Pass NISM V-A and complete KYD','Be a SEBI employee','Have 5 years\' experience'],a:1,e:'The route is passing NISM V-A, then KYD, then AMFI registration.'},
+{t:'t4',q:'EUIN is intended to:',o:['Identify the AMC','Identify the specific person who sold/advised the transaction','Replace the ARN','Identify the custodian'],a:1,e:'EUIN traces the individual behind a transaction, helping address mis-selling.'},
+{t:'t4',q:'NISM V-A certification validity is:',o:['1 year','3 years','5 years','Lifetime'],a:1,e:'It is valid for 3 years; renew via re-exam or CPE before expiry.'},
+{t:'t4',q:'A non-compliant distributor may have their ARN:',o:['Made permanent','Suspended or cancelled by AMFI','Doubled','Ignored'],a:1,e:'AMFI can suspend/cancel the ARN of distributors breaching the code of conduct.'},
+{t:'t4',q:'The SID contains:',o:['Only NAV history','Scheme objective, allocation, risks, loads, etc.','AMC financials only','Distributor commission only'],a:1,e:'The SID discloses all material scheme details to investors.'},
+{t:'t4',q:'For a non-individual (company) to get an ARN, it must:',o:['Have no employees','Have at least one NISM-certified employee with an EUIN','Be a bank','Hold a broking licence'],a:1,e:'A non-individual entity needs at least one NISM-certified employee with a valid EUIN to obtain the ARN.'},
+{t:'t4',q:'The KYD process verifies the:',o:['Investor\'s bank','Distributor\'s identity and credentials','NAV','Custodian'],a:1,e:'KYD (Know Your Distributor) verifies the distributor, including biometrics, before ARN issuance.'},
+{t:'t4',q:'Mutual fund advertisements are governed by:',o:['No rules','SEBI advertising code','Only AMFI suggestions','The distributor\'s discretion'],a:1,e:'SEBI prescribes an advertising code ensuring fair, non-misleading communication.'},
+{t:'t4',q:'The standard risk disclaimer states mutual fund investments are:',o:['Guaranteed','Subject to market risks; read all scheme-related documents carefully','Risk-free','Insured'],a:1,e:'The mandated disclaimer warns that investments are subject to market risks.'},
+{t:'t4',q:'The Statement of Additional Information (SAI) is:',o:['Scheme-specific only','Fund-house-level statutory information supplementing the SID','The NAV sheet','The trust deed'],a:1,e:'The SAI provides statutory and AMC-level information complementing the SID.'},
+{t:'t4',q:'Which body issues the ARN?',o:['SEBI','AMFI','RBI','NISM'],a:1,e:'AMFI issues the ARN; NISM conducts the certification exam that qualifies the applicant.'},
+{t:'t4',q:'NISM is established by:',o:['RBI','SEBI','AMFI','The government directly'],a:1,e:'NISM is a public trust established by SEBI for capacity building and certification.'},
+{t:'t4',q:'Investor grievance redressal for mutual funds is supported by SEBI\'s:',o:['Only courts','SCORES platform','AMFI helpline only','Custodian'],a:1,e:'SEBI\'s SCORES platform handles investor complaints, including those on mutual funds.'},
+{t:'t4',q:'The code of conduct for distributors is prescribed by:',o:['RBI','AMFI/SEBI framework','IRDAI','The custodian'],a:1,e:'AMFI prescribes the distributor code of conduct within SEBI\'s framework.'},
+{t:'t4',q:'A distributor must disclose to the investor:',o:['Nothing','All commissions received across competing schemes','Only the NAV','Only the exit load'],a:1,e:'Distributors must disclose commissions, including across competing schemes, for transparency.'},
+{t:'t4',q:'PMLA compliance for mutual funds requires:',o:['No KYC','Proper KYC and reporting of suspicious transactions','Cash-only investments','Anonymous accounts'],a:1,e:'Under PMLA, KYC and suspicious-transaction reporting are mandatory to prevent money laundering.'},
+{t:'t4',q:'The ultimate aim of SEBI\'s MF regulations is:',o:['AMC profit','Investor protection and orderly market development','Tax collection','Higher loads'],a:1,e:'SEBI\'s regulations focus on protecting investors and developing the market fairly.'},
+{t:'t4',q:'Which document must accompany the application form?',o:['Trust deed','KIM (Key Information Memorandum)','Audit report','Custody agreement'],a:1,e:'The KIM, an abridged scheme summary, accompanies the application form.'},
+{t:'t4',q:'A change in fundamental attributes of a scheme requires:',o:['No notice','Notice to unit-holders and a load-free exit option','AMC approval only','Distributor consent'],a:1,e:'Investors must be notified and given a no-load exit window for fundamental changes.'},
+{t:'t4',q:'EUIN must be quoted on the application to:',o:['Increase commission','Identify the advising employee and enable accountability','Reduce NAV','Avoid KYC'],a:1,e:'Quoting EUIN identifies the advisor, enabling accountability for the advice given.'},
+{t:'t4',q:'If EUIN is left blank with a declaration, it implies:',o:['Advice was given','No advice was rendered (execution-only)','Higher commission','Invalid transaction'],a:1,e:'A blank EUIN with declaration signals an execution-only transaction without advice.'},
+{t:'t4',q:'The trustees must file reports with:',o:['No one','SEBI','The distributor','The investor only'],a:1,e:'Trustees report periodically to SEBI on the fund\'s functioning and compliance.'},
+{t:'t4',q:'Mis-selling of mutual funds is discouraged primarily through:',o:['Higher loads','EUIN traceability and code of conduct enforcement','Anonymous sales','No regulation'],a:1,e:'EUIN traceability plus code-of-conduct enforcement help curb and penalise mis-selling.'},
+{t:'t4',q:'AMFI\'s role includes:',o:['Setting interest rates','Promoting investor awareness and industry best practices','Issuing currency','Regulating banks'],a:1,e:'AMFI promotes awareness, standards and best practices across the MF industry.'},
+{t:'t4',q:'SEBI\'s "scheme categorisation" rules aim to:',o:['Confuse investors','Standardise scheme types for easier comparison','Hide information','Increase fees'],a:1,e:'Categorisation standardises scheme definitions so investors can compare like with like.'},
+{t:'t4',q:'A distributor recommending an unsuitable scheme for higher commission breaches:',o:['Nothing','The code of conduct (suitability and disclosure norms)','Only tax law','Custody rules'],a:1,e:'Prioritising commission over suitability violates the distributor code of conduct.'},
+{t:'t4',q:'The validity of an ARN is linked to:',o:['The investor\'s PAN','The NISM certification/CPE validity (3 years)','The NAV','The custodian'],a:1,e:'ARN validity tracks the NISM certification/CPE, renewable every 3 years.'},
+{t:'t4',q:'KYC norms for investors derive from:',o:['Only AMFI','SEBI and PMLA requirements','Distributor preference','The custodian'],a:1,e:'Investor KYC stems from SEBI and PMLA anti-money-laundering requirements.'},
+{t:'t4',q:'Which is TRUE about AMFI?',o:['It can jail offenders','It is an industry self-regulatory body operating under SEBI\'s framework','It sets monetary policy','It is a stock exchange'],a:1,e:'AMFI is an industry SRO-like body functioning within SEBI\'s regulatory framework.'},
+{t:'t4',q:'The advertising code prohibits:',o:['Disclosure of risk','Misleading or guaranteed-return claims','Showing past performance with disclaimers','Stating the objective'],a:1,e:'Misleading claims and return guarantees are prohibited; risk disclosure is required.'},
+{t:'t4',q:'Renewal of NISM V-A can be done via:',o:['Only re-exam','Re-exam or the CPE programme before expiry','Paying a fine','Doing nothing'],a:1,e:'Certification renews by re-examination or completing the CPE programme before expiry.'},
+{t:'t4',q:'A distributor\'s primary regulatory obligation to the investor is:',o:['Guaranteeing returns','Suitability, disclosure and acting in the investor\'s interest','Hiding risks','Maximising churn'],a:1,e:'The distributor must recommend suitable schemes, disclose fully and act in the investor\'s interest.'},
+{t:'t4',q:'Scheme-related documents must be:',o:['Kept secret','Made available to investors (SID, SAI, KIM)','Given only to AMFI','Destroyed'],a:1,e:'Offer documents (SID, SAI, KIM) must be available to investors for informed decisions.'},
+{t:'t4',q:'The regulator empowered to take action against an erring AMC is:',o:['AMFI only','SEBI','The distributor','The custodian'],a:1,e:'SEBI has statutory power to act against AMCs that violate regulations.'},
+{t:'t4',q:'"KYD" stands for:',o:['Know Your Distributor','Keep Your Documents','Know Your Dividend','Keep Yearly Data'],a:0,e:'KYD = Know Your Distributor, the due-diligence process before ARN issuance.'},
+{t:'t4',q:'Investors can verify a distributor\'s ARN via:',o:['No source','AMFI records','The custodian','The stock exchange'],a:1,e:'AMFI maintains ARN records that allow verification of registered distributors.'},
+{t:'t4',q:'The purpose of standard scheme categorisation is to ensure:',o:['Higher returns','True-to-label schemes and comparability','Hidden risks','More loads'],a:1,e:'Categorisation keeps schemes true-to-label and comparable across fund houses.'},
+{t:'t4',q:'A core duty under the code of conduct is to provide investors with:',o:['Only good news','Accurate, complete and unbiased information','Tips','Guaranteed returns'],a:1,e:'Distributors must give accurate, complete and unbiased information.'},
+{t:'t4',q:'The body conducting certification exams for distributors is:',o:['AMFI','NISM','SEBI directly','RBI'],a:1,e:'NISM conducts the certification examinations, including NISM V-A.'},
+{t:'t4',q:'Failure to renew NISM certification before expiry results in:',o:['Automatic renewal','ARN/EUIN lapse, halting new business until renewed','No effect','Higher commission'],a:1,e:'On lapse, the distributor cannot procure new business until the certification/ARN is renewed.'},
+{t:'t4',q:'Which is NOT a regulatory document for a scheme?',o:['SID','SAI','KIM','The distributor\'s visiting card'],a:3,e:'SID, SAI and KIM are the regulatory offer documents; a visiting card is not.'},
+{t:'t4',q:'A distributor must avoid:',o:['Disclosure','Rebating/passback of commission to investors (where prohibited) and mis-selling','Suitability checks','KYC'],a:1,e:'Rebating and mis-selling are prohibited conduct under the code.'},
+{t:'t4',q:'The trustees\' periodic reports to SEBI help ensure:',o:['Higher AMC profit','Ongoing compliance and investor protection','Lower NAV','More loads'],a:1,e:'These reports support continuous oversight, compliance and protection of investors.'},
+{t:'t4',q:'Mutual fund schemes must be "true to label", meaning:',o:['Names can mislead','The scheme invests as its category/name implies','Any investment is allowed','No disclosure needed'],a:1,e:'A scheme must invest consistently with its stated category and label.'},
+{t:'t4',q:'Which statement about NISM V-A is correct?',o:['It guarantees ARN forever','Passing it is the gateway to obtaining an ARN','It is optional for distributors','It is conducted by AMFI'],a:1,e:'Passing NISM V-A is the prerequisite to obtaining an ARN from AMFI.'},
+{t:'t4',q:'The overarching principle binding distributors is:',o:['Maximise commission','Investor interest first, with suitability and transparency','Avoid disclosure','Encourage churn'],a:1,e:'The code centres on putting the investor\'s interest first with full transparency.'},
+{t:'t4',q:'Suspicious transaction reporting falls under:',o:['SEBI advertising code','PMLA/AML obligations','Exit load rules','Trustee duties only'],a:1,e:'PMLA/AML rules require reporting of suspicious transactions to the authorities.'},
+{t:'t4',q:'The combined effect of SEBI rules, AMFI code and NISM certification is to:',o:['Reduce investor protection','Build a professional, transparent, investor-protective distribution system','Guarantee returns','Eliminate risk'],a:1,e:'Together they create a professional, transparent and investor-protective framework.'},
+];
+
+// TOPIC 5 — Scheme Types (50 Q)
+const T5 = [
+{t:'t5',q:'A fund investing predominantly in large, established companies is a:',o:['Mid-cap fund','Large-cap fund','Small-cap fund','Liquid fund'],a:1,e:'Large-cap funds invest mainly in large, established companies — generally lower volatility.'},
+{t:'t5',q:'A debt scheme for parking money for a few days is a:',o:['Liquid fund','Gilt fund','Equity fund','ELSS'],a:0,e:'Liquid funds invest in very short-maturity instruments, ideal for short-term parking.'},
+{t:'t5',q:'ELSS is distinctive because it:',o:['Has no lock-in','Offers 80C deduction with a 3-year lock-in','Invests only in debt','Guarantees returns'],a:1,e:'ELSS gives 80C benefit (old regime) with the shortest lock-in among 80C options — 3 years.'},
+{t:'t5',q:'A Gilt fund invests in:',o:['Corporate bonds','Government securities','Equity','Real estate'],a:1,e:'Gilt funds hold government securities — negligible credit risk but interest-rate risk.'},
+{t:'t5',q:'A hybrid (balanced) fund invests in:',o:['Only equity','A mix of equity and debt','Only gold','Only cash'],a:1,e:'Hybrid funds blend equity and debt to balance growth and stability.'},
+{t:'t5',q:'An index fund follows:',o:['Active management','Passive management tracking a benchmark','Guaranteed returns','Close-ended only'],a:1,e:'Index funds passively replicate a benchmark, aiming to match (not beat) it at low cost.'},
+{t:'t5',q:'An ETF differs from an index fund because it:',o:['Cannot track an index','Trades on an exchange at live prices intraday','Has no NAV','Is actively managed'],a:1,e:'ETFs trade on exchanges at live prices; index funds transact at end-of-day NAV.'},
+{t:'t5',q:'A Fund of Funds invests in:',o:['Direct shares','Units of other mutual fund schemes','Only G-secs','Physical gold'],a:1,e:'A FoF invests in units of other schemes, offering a ready diversified basket.'},
+{t:'t5',q:'Solution-oriented schemes (retirement/children) have:',o:['No lock-in','A goal-linked lock-in (e.g. 5 years/until retirement or majority)','Daily redemption','Guaranteed returns'],a:1,e:'These schemes carry a lock-in tied to the goal to encourage long-term discipline.'},
+{t:'t5',q:'A mid-cap fund primarily invests in:',o:['The largest companies','Medium-sized companies (higher growth, higher risk than large-cap)','Only bonds','Only gold'],a:1,e:'Mid-cap funds target medium-sized firms — higher growth potential with more volatility.'},
+{t:'t5',q:'A small-cap fund is generally:',o:['The least volatile','The most volatile equity category with high growth potential','A debt fund','Risk-free'],a:1,e:'Small-cap funds are the most volatile equity category, with high growth potential and risk.'},
+{t:'t5',q:'A multi-cap/flexi-cap fund:',o:['Invests in only one cap','Invests across large, mid and small caps','Holds only debt','Holds only gold'],a:1,e:'Multi-cap/flexi-cap funds spread across market caps for diversification.'},
+{t:'t5',q:'An overnight fund invests in securities maturing in:',o:['1 day','30 days','1 year','5 years'],a:0,e:'Overnight funds hold securities maturing in one day — the lowest-risk debt category.'},
+{t:'t5',q:'A corporate bond fund invests predominantly in:',o:['Government securities','Highly-rated corporate bonds','Equity','Gold'],a:1,e:'Corporate bond funds invest mainly in high-rated corporate debt.'},
+{t:'t5',q:'A credit risk fund invests in:',o:['Only AAA bonds','Lower-rated (below highest grade) bonds for higher yield','Only G-secs','Equity'],a:1,e:'Credit risk funds take on lower-rated debt for higher yield — with higher default risk.'},
+{t:'t5',q:'A liquid fund\'s securities mature within:',o:['91 days','1 year','3 years','5 years'],a:0,e:'Liquid funds invest in instruments maturing within 91 days.'},
+{t:'t5',q:'A sectoral/thematic fund:',o:['Diversifies widely','Concentrates on a sector or theme (higher concentration risk)','Holds only debt','Is risk-free'],a:1,e:'Sectoral/thematic funds focus on one sector/theme, raising concentration risk.'},
+{t:'t5',q:'A dynamic bond fund:',o:['Fixes duration permanently','Actively varies duration based on rate outlook','Holds only equity','Is a liquid fund'],a:1,e:'Dynamic bond funds adjust portfolio duration with the manager\'s interest-rate view.'},
+{t:'t5',q:'An "aggressive hybrid" fund typically holds:',o:['Mostly debt','A higher proportion of equity within the hybrid mix','Only gold','Only cash'],a:1,e:'Aggressive hybrids lean towards equity (e.g. 65–80%) within the hybrid structure.'},
+{t:'t5',q:'A "conservative hybrid" fund holds:',o:['Mostly equity','A higher proportion of debt with smaller equity','Only equity','Only gold'],a:1,e:'Conservative hybrids tilt towards debt with a smaller equity allocation.'},
+{t:'t5',q:'An arbitrage fund seeks to:',o:['Take directional equity bets','Profit from price differences between cash and derivatives markets','Hold only debt','Guarantee returns'],a:1,e:'Arbitrage funds exploit price differentials (cash vs futures), with relatively low risk; taxed as equity.'},
+{t:'t5',q:'A money market fund invests in instruments maturing up to:',o:['1 day','1 year','3 years','10 years'],a:1,e:'Money market funds invest in instruments maturing up to one year.'},
+{t:'t5',q:'An index fund\'s objective is to:',o:['Beat the index','Replicate the index\'s returns','Avoid the market','Guarantee returns'],a:1,e:'Index funds aim to match, not beat, the benchmark index they track.'},
+{t:'t5',q:'A gold ETF invests in:',o:['Gold mining stocks only','Physical gold, tracking its price','Equity','G-secs'],a:1,e:'Gold ETFs hold physical gold and track its price, traded on the exchange.'},
+{t:'t5',q:'A capital protection oriented fund:',o:['Guarantees capital','Is structured (oriented) to protect capital, mainly via debt with some equity','Holds only equity','Has no debt'],a:1,e:'These close-ended hybrids are oriented (not guaranteed) to protect capital, largely via debt.'},
+{t:'t5',q:'ELSS lock-in period is:',o:['1 year','3 years','5 years','No lock-in'],a:1,e:'ELSS has a 3-year lock-in — the shortest among Section 80C options.'},
+{t:'t5',q:'A debt fund with the highest interest-rate sensitivity is typically a:',o:['Overnight fund','Long-duration/gilt fund','Liquid fund','Money market fund'],a:1,e:'Longer-duration funds (e.g. long-duration/gilt) are most sensitive to interest-rate changes.'},
+{t:'t5',q:'A "focused fund" holds:',o:['Hundreds of stocks','A limited number of stocks (e.g. up to 30)','Only debt','Only gold'],a:1,e:'Focused funds concentrate in a capped number of stocks (e.g. max 30), raising concentration.'},
+{t:'t5',q:'A "value fund" follows a strategy of:',o:['Buying expensive growth stocks','Buying undervalued stocks','Holding only debt','Tracking an index'],a:1,e:'Value funds seek stocks trading below intrinsic value.'},
+{t:'t5',q:'A "contra fund" takes:',o:['Consensus positions','Contrarian positions against prevailing market trends','Only debt','Index positions'],a:1,e:'Contra funds invest against prevailing sentiment, betting on a reversal.'},
+{t:'t5',q:'Which scheme suits a 1–3 month parking need with low risk?',o:['Small-cap equity','Ultra-short/low-duration debt fund','ELSS','Sectoral fund'],a:1,e:'Ultra-short/low-duration funds suit short parking with low volatility.'},
+{t:'t5',q:'A passive fund\'s main advantage is:',o:['Beating the market','Low cost and transparency by tracking an index','Guaranteed alpha','No risk'],a:1,e:'Passive funds offer low cost and transparency, simply tracking the benchmark.'},
+{t:'t5',q:'An equity savings fund combines:',o:['Only equity','Equity, arbitrage and debt','Only debt','Only gold'],a:1,e:'Equity savings funds blend equity, arbitrage and debt for moderate risk with equity taxation (if eligible).'},
+{t:'t5',q:'A retirement fund typically has a lock-in of at least:',o:['No lock-in','5 years or until retirement age','1 month','1 year'],a:1,e:'Retirement (solution-oriented) funds lock in for 5 years or until retirement, whichever is earlier.'},
+{t:'t5',q:'A children\'s fund typically locks in until:',o:['Anytime','5 years or the child attains majority, whichever is earlier','1 month','1 year'],a:1,e:'Children\'s funds lock in for 5 years or until the child reaches majority, whichever is earlier.'},
+{t:'t5',q:'Which is an open-ended passive product traded like a stock?',o:['ELSS','ETF','Gilt fund','Credit risk fund'],a:1,e:'ETFs are passive and trade on exchanges like stocks during market hours.'},
+{t:'t5',q:'A "banking & PSU debt fund" invests mainly in:',o:['Equity','Debt of banks and public sector undertakings','Gold','Real estate'],a:1,e:'These funds invest predominantly in debt issued by banks and PSUs.'},
+{t:'t5',q:'A "floater fund" invests mainly in:',o:['Fixed-rate bonds','Floating-rate instruments','Equity','Gold'],a:1,e:'Floater funds invest mainly in floating-rate debt, reducing some interest-rate risk.'},
+{t:'t5',q:'A "large & mid-cap fund" must invest minimum amounts in:',o:['Only large-caps','Both large-cap and mid-cap segments','Only small-caps','Only debt'],a:1,e:'This category mandates minimum allocations to both large-cap and mid-cap stocks.'},
+{t:'t5',q:'Which equity scheme offers a tax deduction?',o:['Large-cap fund','ELSS','Sectoral fund','Value fund'],a:1,e:'ELSS uniquely offers a Section 80C deduction (old regime) among equity schemes.'},
+{t:'t5',q:'The category with the LOWEST risk among debt funds is generally:',o:['Credit risk fund','Overnight fund','Long-duration fund','Dynamic bond fund'],a:1,e:'Overnight funds carry the lowest risk among debt funds due to 1-day maturity.'},
+{t:'t5',q:'A thematic fund differs from a sectoral fund by:',o:['Being risk-free','Spanning a theme that may cover multiple related sectors','Holding only debt','Tracking an index'],a:1,e:'Themes (e.g. consumption) can span multiple sectors, broader than a single-sector fund.'},
+{t:'t5',q:'Index funds and ETFs are examples of:',o:['Active funds','Passive funds','Debt-only funds','Guaranteed funds'],a:1,e:'Both are passive, tracking a benchmark rather than seeking to outperform.'},
+{t:'t5',q:'A "medium duration fund" targets a Macaulay duration of about:',o:['1 day','3–4 years','10 years','30 years'],a:1,e:'Medium duration funds target a portfolio Macaulay duration of roughly 3–4 years.'},
+{t:'t5',q:'Which scheme is most appropriate for a first-time, risk-averse investor seeking stability?',o:['Small-cap fund','Conservative hybrid or short-duration debt fund','Sectoral fund','Credit risk fund'],a:1,e:'Lower-volatility options (conservative hybrid/short-duration debt) suit risk-averse beginners.'},
+{t:'t5',q:'An arbitrage fund is taxed as:',o:['Debt','Equity (if it meets the equity threshold)','Gold','Property'],a:1,e:'Arbitrage funds typically qualify for equity taxation by maintaining the required equity exposure.'},
+{t:'t5',q:'A "10-year constant duration gilt fund" maintains:',o:['Variable duration','A constant ~10-year Macaulay duration in G-secs','Equity exposure','1-day maturity'],a:1,e:'It holds government securities at a constant ~10-year duration, with high rate sensitivity.'},
+{t:'t5',q:'For maximum liquidity with minimal risk, an investor parks cash in:',o:['Small-cap fund','Liquid/overnight fund','Sectoral fund','Long-duration gilt'],a:1,e:'Liquid/overnight funds give high liquidity with minimal risk for parking cash.'},
+{t:'t5',q:'The defining feature of "active" funds is:',o:['Tracking an index','A manager seeking to outperform the benchmark through selection','No management','Guaranteed returns'],a:1,e:'Active funds rely on the manager\'s selection to try to beat the benchmark.'},
+{t:'t5',q:'Which category would suit a 10-year wealth-creation goal with high risk appetite?',o:['Liquid fund','Diversified/flexi-cap equity fund','Overnight fund','Conservative hybrid'],a:1,e:'A long horizon with high risk appetite suits diversified equity for growth.'},
+];
+
+// TOPIC 6 — Fund Distribution & Channel Management (50 Q)
+const T6 = [
+{t:'t6',q:'A distributor\'s core role is to:',o:['Guarantee returns','Help investors choose suitable schemes and transact, per the code of conduct','Manage the portfolio','Set the NAV'],a:1,e:'Distributors advise on suitability and facilitate transactions, following the code of conduct.'},
+{t:'t6',q:'Trail commission is:',o:['A one-time upfront fee','An ongoing commission on retained AUM, paid periodically','A penalty','Paid only at redemption'],a:1,e:'Trail commission is paid periodically on retained assets, aligning incentives with retention.'},
+{t:'t6',q:'SEBI has moved MF commissions largely to a:',o:['Pure upfront model','Full trail model','Performance-fee model','No-commission model'],a:1,e:'SEBI moved to an all-trail model, largely banning upfront commissions to curb churning.'},
+{t:'t6',q:'A Direct Plan:',o:['Has higher TER','Has lower TER (no distributor commission)','Is only for institutions','Pays trail'],a:1,e:'Direct plans embed no distribution commission, so TER is lower and NAV slightly higher.'},
+{t:'t6',q:'Under the code of conduct, a distributor must:',o:['Recommend the highest-commission scheme','Make suitable recommendations per investor needs','Guarantee capital','Hide risks'],a:1,e:'Suitability and disclosure are central; commission-led selling breaches the code.'},
+{t:'t6',q:'The KYD process verifies the:',o:['Distributor\'s identity and credentials','Investor\'s bank','NAV','Custodian'],a:0,e:'KYD verifies the distributor (including biometrics) before ARN issuance.'},
+{t:'t6',q:'A blank EUIN with declaration indicates:',o:['Advised sale','Execution-only (no advice rendered)','Invalid sale','A switch'],a:1,e:'Blank EUIN with declaration means an execution-only transaction without advice.'},
+{t:'t6',q:'Churning (excessive switching) is discouraged because it:',o:['Helps investors','Generates costs/taxes harming investors while boosting commissions','Reduces fees','Is mandatory'],a:1,e:'Churning harms investors via costs and taxes while benefiting the distributor — a code breach.'},
+{t:'t6',q:'A distributor must disclose:',o:['Nothing','All commissions across competing schemes','Only the NAV','Only the load'],a:1,e:'Distributors must disclose commissions, including across competing schemes.'},
+{t:'t6',q:'Rebating (passing commission to investors) is:',o:['Encouraged','Prohibited under the code of conduct','Mandatory','Tax-free'],a:1,e:'Rebating is prohibited as it distorts fair distribution practice.'},
+{t:'t6',q:'The trail model aligns distributor incentive with:',o:['Frequent churning','Long-term investor retention','Higher loads','Quick exits'],a:1,e:'Since trail is paid while the investor stays invested, it rewards retention, not churn.'},
+{t:'t6',q:'A Regular Plan differs from a Direct Plan by:',o:['Lower TER','Including distributor commission (higher TER)','No NAV','No risk'],a:1,e:'Regular plans embed distribution commission, giving a higher TER than direct plans.'},
+{t:'t6',q:'Online/digital distribution platforms help by:',o:['Removing all risk','Offering convenient, low-cost access and transactions','Guaranteeing returns','Avoiding KYC'],a:1,e:'Digital platforms provide convenient, often low-cost access to schemes and transactions.'},
+{t:'t6',q:'A distributor recommending based on commission rather than need:',o:['Acts properly','Commits mis-selling/code breach','Reduces TER','Helps investors'],a:1,e:'Commission-led recommendations are mis-selling and breach the code of conduct.'},
+{t:'t6',q:'The EUIN is mapped under the:',o:['Investor\'s PAN','Distributor\'s ARN','Custodian','SEBI'],a:1,e:'Each sales employee\'s EUIN is mapped under the distributor entity\'s ARN.'},
+{t:'t6',q:'A core duty when onboarding an investor is to:',o:['Skip KYC','Complete KYC and assess suitability','Promise returns','Hide risks'],a:1,e:'KYC completion and suitability assessment are essential onboarding duties.'},
+{t:'t6',q:'The benefit of a Direct Plan to a long-term investor is:',o:['Higher costs','Lower TER compounding into higher net returns over time','No NAV','Guaranteed returns'],a:1,e:'Lower TER in direct plans compounds into higher net returns over long horizons.'},
+{t:'t6',q:'A distributor must provide investors with:',o:['Only good news','Balanced information including risks','Tips','Guaranteed returns'],a:1,e:'Balanced disclosure, including risks, is mandatory.'},
+{t:'t6',q:'A bank acting as a mutual fund distributor must also:',o:['Avoid KYD','Hold a valid ARN and follow the code','Guarantee returns','Skip suitability'],a:1,e:'Bank distributors need a valid ARN and must follow the same code of conduct.'},
+{t:'t6',q:'A distributor\'s commission ultimately comes from:',o:['The investor directly as a separate charge in direct plans','The scheme\'s expense ratio (in regular plans)','The government','The custodian'],a:1,e:'In regular plans, commission is funded from the scheme\'s TER, not charged separately to the investor.'},
+{t:'t6',q:'The shift to trail-only commission was intended to:',o:['Increase churning','Reduce mis-selling and churning','Raise loads','Hide costs'],a:1,e:'Trail-only aligns incentives to retention, reducing mis-selling and churning.'},
+{t:'t6',q:'When an investor transacts directly with the AMC without a distributor, it is a:',o:['Regular plan','Direct plan','Sectoral plan','Close-ended plan'],a:1,e:'Direct plans are bought without a distributor, carrying no embedded commission.'},
+{t:'t6',q:'A distributor must keep the investor informed about:',o:['Nothing further','Material changes affecting their investments','Only NAV','Only loads'],a:1,e:'Ongoing service includes informing investors of material changes affecting them.'},
+{t:'t6',q:'The "best interest of the investor" principle means:',o:['Maximise distributor income','Recommend what suits the investor\'s goals and risk profile','Sell the costliest scheme','Avoid disclosure'],a:1,e:'Recommendations must serve the investor\'s goals and risk profile first.'},
+{t:'t6',q:'A distributor should reassess an investor\'s portfolio:',o:['Never','Periodically and on life/goal changes','Only at onboarding','Only at exit'],a:1,e:'Periodic reviews and reassessment on life/goal changes are good practice.'},
+{t:'t6',q:'EUIN helps the regulator to:',o:['Increase commissions','Trace the individual responsible for a sale in mis-selling cases','Set NAV','Reduce loads'],a:1,e:'EUIN pinpoints the responsible salesperson, aiding action against mis-selling.'},
+{t:'t6',q:'A distributor encouraging unnecessary switches for commission is:',o:['Following the code','Churning — a prohibited practice','Helping investors','Reducing costs'],a:1,e:'Such churning is prohibited as it harms investors while boosting commissions.'},
+{t:'t6',q:'The KYD biometric step exists to:',o:['Slow registration','Authenticate the distributor\'s identity robustly','Reduce commission','Set NAV'],a:1,e:'Biometric KYD robustly authenticates the distributor\'s identity.'},
+{t:'t6',q:'For an investor confident in self-selection, the cost-efficient route is:',o:['Regular plan','Direct plan','Sectoral fund','Credit risk fund'],a:1,e:'Self-directed investors save on commission via direct plans.'},
+{t:'t6',q:'A distributor who guarantees returns to win business:',o:['Acts ethically','Violates the code and regulations','Helps investors','Reduces risk'],a:1,e:'Guaranteeing returns is a serious breach of the code and SEBI norms.'},
+{t:'t6',q:'A key advantage of advised (vs execution-only) transactions is:',o:['No accountability','Suitability guidance and recorded accountability via EUIN','Higher loads','No KYC'],a:1,e:'Advised transactions provide suitability guidance with EUIN-based accountability.'},
+{t:'t6',q:'Distributors are remunerated mainly through:',o:['Entry loads','Trail commission','Investor tips','Government grants'],a:1,e:'With entry loads banned and upfront largely removed, trail commission is the main remuneration.'},
+{t:'t6',q:'A robo-advisory platform is a form of:',o:['Custody','Technology-led distribution/advisory','Trustee service','Auditing'],a:1,e:'Robo-advisory uses technology to deliver distribution/advisory at scale and low cost.'},
+{t:'t6',q:'A distributor must NOT:',o:['Disclose risks','Misrepresent scheme features or assure returns','Complete KYC','Assess suitability'],a:1,e:'Misrepresentation and assured-return claims are prohibited.'},
+{t:'t6',q:'The investor\'s risk profile should drive:',o:['The distributor\'s commission','The scheme recommendation','The NAV','The custodian choice'],a:1,e:'Recommendations must match the investor\'s assessed risk profile and goals.'},
+{t:'t6',q:'A distributor\'s ARN appears on:',o:['The NAV sheet','The investor\'s transaction/account records','The trust deed','The audit report'],a:1,e:'The ARN is recorded on the investor\'s transactions, identifying the distributor.'},
+{t:'t6',q:'The trail commission stops when:',o:['The investor stays invested','The investor redeems and assets leave the scheme','The NAV rises','KYC expires'],a:1,e:'Trail is paid on retained assets; it ceases when the investor redeems.'},
+{t:'t6',q:'A distributor should explain to investors that past performance:',o:['Guarantees future returns','Does not guarantee future results','Is irrelevant','Sets NAV'],a:1,e:'Distributors must clarify that past performance is no guarantee of future results.'},
+{t:'t6',q:'Which best supports long-term, low-cost investing?',o:['Frequent churning','Buying suitable schemes and staying invested (low TER plans)','Chasing tips','High-load schemes'],a:1,e:'Suitable selection, staying invested and low-cost plans support long-term outcomes.'},
+{t:'t6',q:'A distributor\'s relationship with the investor should be based on:',o:['One-time selling','Ongoing trust, service and suitability','Hidden charges','Guaranteed returns'],a:1,e:'A trusted, service-oriented, suitability-driven relationship is the ideal.'},
+{t:'t6',q:'When recommending a switch, the distributor must consider:',o:['Only commission','Exit load, tax impact and suitability for the investor','Nothing','Only NAV'],a:1,e:'Switches must weigh exit load, tax and genuine suitability — not commission.'},
+{t:'t6',q:'A non-individual distributor entity must ensure its sales staff have:',o:['No certification','Valid NISM certification and EUINs','Only experience','A finance degree'],a:1,e:'Sales staff of a non-individual distributor need valid NISM certification and EUINs.'},
+{t:'t6',q:'The fundamental fiduciary expectation from a distributor is to:',o:['Maximise own income','Act in the investor\'s best interest','Avoid disclosure','Encourage churn'],a:1,e:'The distributor must place the investor\'s interest first.'},
+{t:'t6',q:'An execution-only platform:',o:['Provides advice','Facilitates transactions without rendering advice','Guarantees returns','Sets NAV'],a:1,e:'Execution-only platforms process transactions without giving advice (often no EUIN).'},
+{t:'t6',q:'Why might a regular plan still be appropriate for some investors?',o:['It has no value','It provides advice/service worth the commission for those who need guidance','It is risk-free','It guarantees returns'],a:1,e:'Investors needing guidance may value the advice/service that the regular plan\'s commission funds.'},
+{t:'t6',q:'A distributor breaching the code repeatedly risks:',o:['Higher commission','ARN suspension/cancellation','A bonus','Nothing'],a:1,e:'Repeated breaches can lead to ARN suspension or cancellation by AMFI.'},
+{t:'t6',q:'The information a distributor gives must be:',o:['Selective','Accurate, complete and not misleading','Optimistic only','Hidden'],a:1,e:'Communications must be accurate, complete and non-misleading.'},
+{t:'t6',q:'Trail-based remuneration encourages distributors to focus on:',o:['Quick sales','Keeping investors invested in suitable schemes','Maximum churn','High loads'],a:1,e:'Because trail rewards retention, it encourages keeping investors in suitable schemes.'},
+{t:'t6',q:'A distributor should match the recommendation to the investor\'s:',o:['Neighbour\'s portfolio','Goals, horizon and risk appetite','Favourite colour','The highest commission'],a:1,e:'Recommendations align to the individual\'s goals, horizon and risk appetite.'},
+{t:'t6',q:'The overall purpose of distribution regulation is:',o:['Higher distributor income','Fair, transparent, suitability-driven distribution protecting investors','More churn','Hidden fees'],a:1,e:'Regulation aims for fair, transparent, suitability-led distribution that protects investors.'},
+];
+
+// TOPIC 7 — NAV, TER, Loads & Pricing (50 Q)
+const T7 = [
+{t:'t7',q:'NAV per unit equals:',o:['Total assets / schemes','(Market value of assets − liabilities) / units outstanding','Purchase price + load','Income / units'],a:1,e:'NAV per unit = (portfolio market value + receivables − liabilities − payables) ÷ units outstanding.'},
+{t:'t7',q:'TER represents:',o:['Distributor commission only','Annual operating expenses as a % of average net assets','Entry load','Exit load'],a:1,e:'TER captures all annual recurring expenses as a percentage of average AUM, capped by SEBI.'},
+{t:'t7',q:'As AUM grows, SEBI rules generally make the maximum TER:',o:['Increase','Decrease (slab-based)','Constant','Zero'],a:1,e:'TER slabs decline as AUM rises, passing scale economies to investors.'},
+{t:'t7',q:'Entry load in India is currently:',o:['2.25%','Nil (banned)','1%','Charged at redemption'],a:1,e:'SEBI abolished entry loads; investors pay no entry load.'},
+{t:'t7',q:'Exit load is:',o:['A purchase fee','A redemption charge to discourage early exit','Always 1% forever','Paid to the investor'],a:1,e:'Exit load is charged on redemption (often within a holding period) and credited back to the scheme.'},
+{t:'t7',q:'A higher TER:',o:['Raises investor returns','Reduces investor net returns','Has no effect','Increases NAV'],a:1,e:'TER is deducted from scheme assets, lowering the investor\'s net return.'},
+{t:'t7',q:'The cut-off time for same-day NAV in most non-liquid schemes (purchase) is:',o:['10 AM','1 PM','3 PM','5 PM'],a:2,e:'For most non-liquid schemes the cut-off is 3 PM, subject to fund-realisation rules.'},
+{t:'t7',q:'For liquid fund purchases, applicable NAV depends on:',o:['Application time only','Realisation of funds and cut-off rules (e.g. prior-day NAV)','Distributor choice','The investor\'s bank'],a:1,e:'Liquid fund NAV applicability depends on funds being realised before cut-off, with specific rules.'},
+{t:'t7',q:'Direct plan NAV vs regular plan NAV of the same scheme:',o:['Identical','Direct is slightly higher (lower TER)','Regular is higher','Unrelated'],a:1,e:'Lower TER in direct plans yields a slightly higher NAV than the regular plan.'},
+{t:'t7',q:'NAV is computed:',o:['Weekly','Each business day for open-ended schemes','Monthly','Yearly'],a:1,e:'Open-ended scheme NAV is computed and published each business day.'},
+{t:'t7',q:'"Mark to market" valuation ensures NAV reflects:',o:['Cost prices','Current market values of holdings','Face values','Redemption values'],a:1,e:'MTM values holdings at current market prices so NAV is up to date.'},
+{t:'t7',q:'Which is NOT part of TER?',o:['Management fees','Administrative expenses','Distribution expenses (regular plan)','Securities Transaction Tax on the investor\'s redemption'],a:3,e:'STT on redemption is a transaction tax borne by the investor, not part of the scheme\'s TER.'},
+{t:'t7',q:'Exit load collected by a scheme is:',o:['Kept by the AMC','Credited back to the scheme (benefiting remaining investors)','Paid to the distributor','Paid to SEBI'],a:1,e:'Exit load is credited to the scheme, benefiting remaining unit-holders.'},
+{t:'t7',q:'For a purchase of ₹2 lakh or more, NAV applicability depends additionally on:',o:['Distributor preference','Actual realisation of funds by the AMC','The investor\'s mood','The custodian'],a:1,e:'For ₹2 lakh and above, the applicable NAV depends on funds being realised/available, not just timing.'},
+{t:'t7',q:'TER limits are prescribed by:',o:['The distributor','SEBI','The custodian','AMFI alone'],a:1,e:'SEBI prescribes TER caps on a slab basis depending on AUM and scheme type.'},
+{t:'t7',q:'A scheme with TER of 1% vs 2% (all else equal) will, over time:',o:['Underperform by ~1% annually','Outperform by ~2%','Be identical','Lose value faster'],a:0,e:'The 1% lower TER adds roughly 1% to annual net return, compounding over time.'},
+{t:'t7',q:'NAV-based pricing means investors transact at:',o:['Face value','NAV (adjusted for any applicable exit load)','A fixed list price','Random prices'],a:1,e:'Open-ended transactions occur at NAV, adjusted for exit load where applicable.'},
+{t:'t7',q:'The cut-off time concept exists to:',o:['Confuse investors','Determine which day\'s NAV applies to a transaction','Increase loads','Set TER'],a:1,e:'Cut-off timing fixes which NAV applies, ensuring fairness across investors.'},
+{t:'t7',q:'For redemptions, applicable NAV generally depends on:',o:['The realisation of funds','The time the valid redemption request is received relative to cut-off','The distributor','The custodian'],a:1,e:'Redemption NAV depends on when the valid request is received relative to the cut-off time.'},
+{t:'t7',q:'Why is NAV not the only factor in choosing a scheme?',o:['NAV is meaningless','A low NAV does not mean "cheap"; returns depend on % growth, not absolute NAV','High NAV is always better','NAV equals return'],a:1,e:'A scheme\'s NAV level says nothing about cheapness; percentage returns matter, not the absolute NAV.'},
+{t:'t7',q:'The TER is charged:',o:['Once a year as a lump sum','Daily, accrued and reflected in NAV','Only at redemption','By the investor separately'],a:1,e:'TER is accrued daily and already reflected in the published NAV.'},
+{t:'t7',q:'Two investors buy the same scheme before cut-off on the same day; they receive:',o:['Different NAVs','The same applicable NAV','Face value','Random NAVs'],a:1,e:'Same applicable cut-off and day means the same NAV for both.'},
+{t:'t7',q:'Additional expenses (e.g. for B-30 city inflows) are permitted within:',o:['No limits','SEBI-prescribed limits to encourage retail penetration','Unlimited TER','The exit load'],a:1,e:'SEBI allows limited additional TER (e.g. for inflows from beyond top-30 cities) within prescribed caps.'},
+{t:'t7',q:'A scheme\'s NAV falls when:',o:['Expenses are cut','The portfolio\'s market value declines','Units are redeemed','Face value rises'],a:1,e:'NAV declines primarily when the portfolio\'s market value falls.'},
+{t:'t7',q:'Exit loads are typically structured to:',o:['Penalise long holding','Discourage early/short-term exits','Reward churning','Increase NAV'],a:1,e:'Exit loads discourage short-term exits, often waived after a holding period.'},
+{t:'t7',q:'The lower TER of direct plans arises because:',o:['Better management','No distributor commission is embedded','Higher risk','Government subsidy'],a:1,e:'Direct plans carry no distribution commission, lowering their TER.'},
+{t:'t7',q:'NAV applicability for switch transactions follows:',o:['No rules','The same cut-off and realisation principles as redemption + purchase','Face value','Distributor choice'],a:1,e:'A switch is redemption + purchase, so each leg follows the relevant cut-off/realisation rules.'},
+{t:'t7',q:'For an investor, the most relevant cost metric across plans is:',o:['Absolute NAV','TER (and any exit load)','Face value','AUM'],a:1,e:'TER (plus exit load where relevant) is the key cost metric affecting net returns.'},
+{t:'t7',q:'When comparing two identical schemes, choose the one with:',o:['Higher TER','Lower TER (other things equal)','Higher NAV','Higher load'],a:1,e:'A lower TER leaves more return for the investor, all else equal.'},
+{t:'t7',q:'NAV is published by the:',o:['Investor','AMC (and on AMFI\'s website)','Distributor','Custodian'],a:1,e:'AMCs publish NAV daily, also available on the AMFI website.'},
+{t:'t7',q:'The expense ratio difference between regular and direct plans typically:',o:['Favours regular','Favours direct (lower cost)','Is zero','Favours close-ended'],a:1,e:'Direct plans have lower expense ratios than regular plans of the same scheme.'},
+{t:'t7',q:'Why does a higher TER matter more over long horizons?',o:['It does not','Its drag compounds, widening the gap in net returns over time','It only matters short-term','It increases NAV'],a:1,e:'A higher TER\'s annual drag compounds, materially widening return gaps over the long run.'},
+{t:'t7',q:'A "no exit load" scheme allows:',o:['No redemption','Redemption without an exit charge','Higher TER always','Guaranteed returns'],a:1,e:'No-load schemes permit redemption without an exit charge.'},
+{t:'t7',q:'The applicable NAV depends on the time of:',o:['Investment idea','Receipt of a valid application/request relative to cut-off (and fund realisation)','Distributor call','NAV publication'],a:1,e:'It depends on valid-request receipt relative to cut-off, and fund realisation for purchases.'},
+{t:'t7',q:'SEBI caps TER to:',o:['Increase AMC profit','Protect investors from excessive costs','Raise loads','Reduce returns'],a:1,e:'TER caps protect investors from excessive recurring charges.'},
+{t:'t7',q:'NAV reflects expenses because:',o:['Expenses are ignored','Daily-accrued expenses are deducted before NAV is struck','Investors pay separately','TER is added to NAV'],a:1,e:'Expenses accrue daily and are deducted, so the published NAV is net of expenses.'},
+{t:'t7',q:'For liquid/overnight funds, the day\'s applicable NAV for purchase often considers:',o:['Only the time','Whether funds are available to the AMC before cut-off','The distributor','The custodian'],a:1,e:'For liquid/overnight purchases, fund availability before cut-off determines the applicable NAV (specific rules apply).'},
+{t:'t7',q:'Which increases an investor\'s net return, all else equal?',o:['Higher TER','Lower TER','Higher exit load','More churning'],a:1,e:'Lower TER directly improves net returns to the investor.'},
+{t:'t7',q:'A scheme\'s "average net assets" used for TER refers to:',o:['Peak AUM','The average AUM over the relevant period','Minimum AUM','Face value'],a:1,e:'TER is expressed against average net assets over the period.'},
+{t:'t7',q:'The absolute NAV of a new scheme typically starts at:',o:['₹100','₹10','₹1','₹1000'],a:1,e:'New schemes commonly start at a face value of ₹10 per unit.'},
+{t:'t7',q:'Comparing schemes by NAV alone is flawed because:',o:['NAV is fake','A higher NAV does not mean costlier or better; % change drives returns','NAV never changes','NAV equals TER'],a:1,e:'Returns depend on percentage change, not the starting NAV level.'},
+{t:'t7',q:'Exit load applicability is detailed in the:',o:['Bank passbook','SID','Tax return','Trust deed'],a:1,e:'The SID specifies the scheme\'s exit load structure and applicability.'},
+{t:'t7',q:'A scheme with frequent large inflows/outflows must still strike NAV:',o:['Weekly','Each business day fairly for all investors','Only at month-end','Never'],a:1,e:'NAV is struck each business day, ensuring fair pricing despite flows.'},
+{t:'t7',q:'The investor\'s realised price on redemption is:',o:['Face value','Applicable NAV minus any exit load','TER','AUM'],a:1,e:'Redemption proceeds = applicable NAV less any exit load.'},
+{t:'t7',q:'Why might two schemes with the same gross return deliver different net returns?',o:['Same TER','Different TER (and loads)','Same load','Identical costs'],a:1,e:'Differing TERs (and loads) cause different net returns despite equal gross returns.'},
+{t:'t7',q:'For amounts under ₹2 lakh in equity schemes, applicable purchase NAV is generally based on:',o:['Fund realisation','Time-stamp of the valid application relative to cut-off','Distributor preference','The custodian'],a:1,e:'For sub-₹2 lakh equity purchases, the valid application time relative to cut-off generally determines NAV.'},
+{t:'t7',q:'TER is best understood by an investor as:',o:['A bonus','The annual cost drag on returns','A guaranteed gain','The exit load'],a:1,e:'TER is the annual cost that drags on the investor\'s returns.'},
+{t:'t7',q:'Which is true about cut-off times?',o:['They are arbitrary','They standardise NAV applicability fairly across investors','They set TER','They guarantee returns'],a:1,e:'Cut-off times standardise which NAV applies, ensuring fairness.'},
+{t:'t7',q:'The single most controllable factor improving long-term net returns is often:',o:['Market timing','Minimising cost (low TER via direct plans) and staying invested','Chasing NAV','Frequent switching'],a:1,e:'Cost control (low TER) plus staying invested reliably improves long-term net outcomes.'},
+];
+
+// TOPIC 8 — Taxation of Mutual Funds (50 Q)
+const T8 = [
+{t:'t8',q:'For taxation, an equity-oriented fund must invest at least:',o:['35% in equity','50% in equity','65% in domestic equity','90% in equity'],a:2,e:'An equity-oriented fund must hold at least 65% in domestic equity to get equity tax treatment.'},
+{t:'t8',q:'The holding period for equity-oriented funds to qualify as long-term is:',o:['>36 months','>12 months','>24 months','>6 months'],a:1,e:'For equity-oriented funds, more than 12 months is long-term; 12 months or less is short-term.'},
+{t:'t8',q:'Long-term capital gains on equity funds are taxed:',o:['Fully exempt','At a concessional rate beyond an annual exemption threshold','At slab rate','At 30%'],a:1,e:'Equity LTCG above the annual exemption is taxed at a concessional rate (verify the current rate/threshold).'},
+{t:'t8',q:'Short-term capital gains on equity funds are taxed:',o:['At slab rate','At a specified concessional equity STCG rate','Exempt','At 30%'],a:1,e:'Equity STCG is taxed at a specified concessional rate, distinct from the slab rate.'},
+{t:'t8',q:'Dividend/IDCW from mutual funds is:',o:['Tax-free in investor\'s hands','Taxable in the investor\'s hands at slab rates','Taxed only at redemption','Exempt up to ₹10 lakh'],a:1,e:'Since 2020, dividend/IDCW is taxable in investors\' hands at slab rates; DDT was abolished. TDS may apply.'},
+{t:'t8',q:'STT applies on:',o:['All MF purchases','Redemption/sale of equity-oriented fund units','Debt fund purchases','Liquid fund switches only'],a:1,e:'STT applies on sale/redemption of equity-oriented fund units (and equity delivery trades).'},
+{t:'t8',q:'A tax advantage of the growth option is:',o:['Guaranteed returns','Tax deferral — gains untaxed until redemption','No TER','No exit load'],a:1,e:'In growth option, unrealised gains are untaxed until redemption, enabling tax-deferred compounding.'},
+{t:'t8',q:'ELSS qualifies for deduction under:',o:['Section 24','Section 80C (old regime)','Section 10(10D)','Section 80D'],a:1,e:'ELSS qualifies under 80C (old regime) within the overall limit, with a 3-year lock-in.'},
+{t:'t8',q:'A non-equity (debt) fund\'s capital gains are generally taxed:',o:['Always exempt','Per the rules applicable to debt funds (verify current law)','At equity rates','At 0%'],a:1,e:'Debt fund taxation has been revised in recent years; apply the current rules for the holding period and rate.'},
+{t:'t8',q:'The key difference in tax treatment between equity and debt funds is:',o:['None','Equity funds enjoy concessional LTCG/STCG; debt funds are taxed differently','Debt is always exempt','Equity is always exempt'],a:1,e:'Equity-oriented funds get concessional capital gains treatment; debt funds follow separate rules.'},
+{t:'t8',q:'Capital gains tax is triggered on:',o:['Holding units','Redemption/sale/switch of units','Receiving statements','Doing KYC'],a:1,e:'A taxable event arises on redemption, sale or switch (which is a redemption + purchase).'},
+{t:'t8',q:'A switch from one scheme to another is treated for tax as:',o:['Not a taxable event','A redemption (taxable) plus a fresh purchase','A dividend','Exempt'],a:1,e:'A switch is a redemption (taxable) of one scheme and a purchase of another.'},
+{t:'t8',q:'TDS on dividend/IDCW to a resident applies when the amount exceeds the prescribed threshold; the responsibility to deduct lies with the:',o:['Investor','AMC/payer','Distributor','Custodian'],a:1,e:'The AMC (payer) deducts TDS on dividend/IDCW beyond the threshold for residents.'},
+{t:'t8',q:'For NRIs, TDS on mutual fund gains is:',o:['Never applicable','Generally applicable at prescribed rates','Always exempt','Optional'],a:1,e:'NRIs are generally subject to TDS on MF gains at prescribed rates.'},
+{t:'t8',q:'Why is the growth option more tax-efficient than receiving regular IDCW for many investors?',o:['It is not','It defers tax until redemption rather than taxing annual payouts','It avoids all tax','It has no TER'],a:1,e:'Growth defers tax to redemption, whereas IDCW is taxed when received — deferral aids compounding.'},
+{t:'t8',q:'Indexation benefit historically applied to:',o:['Equity LTCG','Certain debt fund LTCG (subject to current law)','STCG','Dividends'],a:1,e:'Indexation historically applied to certain debt LTCG; rules have changed — apply current law.'},
+{t:'t8',q:'ELSS lock-in for tax benefit is:',o:['1 year','3 years','5 years','None'],a:1,e:'ELSS has a 3-year lock-in to claim the 80C benefit.'},
+{t:'t8',q:'Capital gains are classified based on:',o:['The distributor','The holding period and the fund type (equity vs non-equity)','The NAV','The AUM'],a:1,e:'Tax classification (short/long term) depends on holding period and whether the fund is equity-oriented.'},
+{t:'t8',q:'The investor who never redeems and stays in a growth-option equity fund:',o:['Pays tax annually','Defers capital gains tax until eventual redemption','Pays no tax ever','Pays STT yearly'],a:1,e:'No redemption means no realised gain, so capital gains tax is deferred until exit.'},
+{t:'t8',q:'For tax purposes, an arbitrage fund maintaining required equity exposure is taxed as:',o:['Debt','Equity-oriented','Gold','Property'],a:1,e:'Arbitrage funds meeting the equity threshold are taxed as equity-oriented funds.'},
+{t:'t8',q:'The abolition of DDT (Dividend Distribution Tax) shifted dividend taxation to:',o:['The AMC','The investor (at slab rates)','SEBI','No one'],a:1,e:'Post-2020, dividends are taxed in investors\' hands at slab rates instead of DDT at the fund level.'},
+{t:'t8',q:'A redemption within the equity short-term period attracts:',o:['LTCG','STCG at the concessional equity rate','No tax','Slab rate'],a:1,e:'Equity units redeemed within the short-term period attract concessional equity STCG.'},
+{t:'t8',q:'Set-off and carry-forward rules allow:',o:['No adjustment','Capital losses to be set off against eligible gains per tax law','Unlimited deduction','Tax exemption on all gains'],a:1,e:'Capital losses can be set off/carried forward against eligible gains per income-tax provisions.'},
+{t:'t8',q:'Securities Transaction Tax is:',o:['Levied on debt funds','Levied on equity-oriented fund redemptions (and equity trades)','A type of TDS','Levied on KYC'],a:1,e:'STT applies to equity-oriented fund redemptions and equity delivery transactions.'},
+{t:'t8',q:'For a 2-year-held equity fund, the gain is:',o:['Short-term','Long-term (held >12 months)','Exempt','Slab-rate taxed'],a:1,e:'Equity held over 12 months yields long-term capital gains.'},
+{t:'t8',q:'A core tax-planning use of ELSS is:',o:['Avoiding all tax','Claiming 80C deduction while gaining equity exposure (old regime)','Guaranteed returns','No lock-in investing'],a:1,e:'ELSS combines 80C tax saving (old regime) with equity participation, at a 3-year lock-in.'},
+{t:'t8',q:'The taxable event for an SWP is:',o:['No tax ever','Each withdrawal is a redemption, with gains taxed accordingly','Only at the end','Only dividends'],a:1,e:'Each SWP withdrawal is a partial redemption; the gain portion is taxed per the applicable rules.'},
+{t:'t8',q:'Why must a distributor be careful advising frequent switches?',o:['No reason','Each switch can trigger capital gains tax and exit load, hurting the investor','It increases NAV','It avoids tax'],a:1,e:'Switches trigger taxable redemptions and possibly exit loads — frequent switching can erode returns.'},
+{t:'t8',q:'A growth option vs IDCW option mainly differs in:',o:['Risk','When and how returns are realised and taxed','TER','Custody'],a:1,e:'Growth reinvests gains (taxed on redemption); IDCW pays out (taxed when received).'},
+{t:'t8',q:'For tax classification, the fund\'s equity threshold is measured as:',o:['Equity as a % of the portfolio (≥65% for equity-oriented)','Number of stocks','NAV','AUM'],a:0,e:'Equity-oriented status requires at least 65% domestic equity exposure.'},
+{t:'t8',q:'The responsibility to pay capital gains tax on MF redemption lies with:',o:['The AMC','The investor','The distributor','The custodian'],a:1,e:'The investor reports and pays capital gains tax on their redemptions (subject to any TDS for NRIs).'},
+{t:'t8',q:'A long-term equity gain within the annual exemption threshold is:',o:['Fully taxed','Exempt up to the threshold, taxed beyond it','Always exempt','Slab taxed'],a:1,e:'Equity LTCG up to the annual exemption is not taxed; the excess is taxed at the concessional rate.'},
+{t:'t8',q:'The tax efficiency of mutual funds versus annually-taxed products comes mainly from:',o:['No expenses','Deferral of tax on unrealised gains','No risk','Guaranteed returns'],a:1,e:'Unrealised gains stay untaxed until redemption, allowing tax-deferred compounding.'},
+{t:'t8',q:'STT is deducted:',o:['By the investor manually','At source on the equity-oriented fund redemption','By SEBI','By the custodian only'],a:1,e:'STT is collected at source on equity-oriented fund redemptions.'},
+{t:'t8',q:'A distributor should present tax impact:',o:['As a guarantee','As general information, advising the investor to consult a tax advisor','Never','As certain savings'],a:1,e:'Distributors give general tax information and recommend a qualified tax advisor for specifics.'},
+{t:'t8',q:'The classification "equity-oriented" is important because it determines:',o:['The NAV','The capital gains tax treatment and STT applicability','The TER','The custodian'],a:1,e:'Equity-oriented status drives concessional capital gains rates and STT applicability.'},
+{t:'t8',q:'On the death of a unit-holder, transmission to nominee is:',o:['A taxable redemption','Generally not treated as a transfer/sale (no immediate capital gains)','Always taxed at 30%','Exempt forever'],a:1,e:'Transmission to a nominee/legal heir is generally not a transfer; tax arises later on the heir\'s redemption.'},
+{t:'t8',q:'For debt fund gains, the investor must apply:',o:['Equity rules','The current debt-fund taxation rules (which have been revised)','No rules','STT'],a:1,e:'Debt funds follow their own (recently revised) taxation rules — apply current law to the holding period.'},
+{t:'t8',q:'The annual exemption on equity LTCG benefits:',o:['Only large investors','All investors, sheltering a portion of long-term equity gains each year','No one','Only NRIs'],a:1,e:'The annual LTCG exemption shelters a portion of equity long-term gains for all investors.'},
+{t:'t8',q:'A reason to prefer growth over IDCW for a wealth-builder is:',o:['Higher risk','Tax deferral and uninterrupted compounding','Guaranteed payouts','Lower returns'],a:1,e:'Growth defers tax and keeps gains compounding, aiding long-term wealth creation.'},
+{t:'t8',q:'TDS on IDCW for residents applies:',o:['Always at 30%','When the dividend exceeds the prescribed threshold, at the prescribed rate','Never','Only for NRIs'],a:1,e:'Residents face TDS on IDCW beyond the threshold at the prescribed rate.'},
+{t:'t8',q:'A taxable capital gain is computed as:',o:['NAV at purchase','Sale value minus cost of acquisition (with indexation where applicable)','TER','AUM'],a:1,e:'Capital gain = sale proceeds − cost of acquisition (indexed where the law allows).'},
+{t:'t8',q:'For an equity fund held 10 months and redeemed, the gain is:',o:['Long-term','Short-term (≤12 months)','Exempt','Dividend'],a:1,e:'Equity held 12 months or less gives short-term capital gains.'},
+{t:'t8',q:'A distributor explaining ELSS must note:',o:['No lock-in','The 3-year lock-in and 80C benefit (old regime)','Guaranteed returns','It is a debt fund'],a:1,e:'ELSS carries a 3-year lock-in and offers 80C benefit under the old regime — both must be explained.'},
+{t:'t8',q:'Which option generates a taxable event each time money is received?',o:['Growth option','IDCW (dividend) payout option','Holding units','Doing KYC'],a:1,e:'IDCW payouts are taxable when received; growth defers tax until redemption.'},
+{t:'t8',q:'STT is NOT charged on:',o:['Equity fund redemption','Debt fund redemption','Equity delivery trades','Equity-oriented switches'],a:1,e:'Debt fund redemptions do not attract STT; equity-oriented transactions do.'},
+{t:'t8',q:'The most tax-efficient way to take regular cash flow from equity funds is often:',o:['IDCW payout','SWP (only the gain portion of each withdrawal is taxed)','Frequent switching','Lump-sum redemption'],a:1,e:'SWP taxes only the gain component of each withdrawal, often more efficient than fully-taxed IDCW.'},
+{t:'t8',q:'A capital loss on redemption can be:',o:['Ignored only','Set off against eligible capital gains and carried forward per tax law','Added to income','Refunded by the AMC'],a:1,e:'Capital losses can be set off and carried forward against eligible gains per income-tax rules.'},
+{t:'t8',q:'The overarching tax principle for distributors is to:',o:['Promise tax savings','Give general guidance and direct investors to a tax professional for specifics','Hide tax','Guarantee outcomes'],a:1,e:'Distributors provide general tax information and refer investors to qualified tax advisors.'},
+{t:'t8',q:'Compared to an annually-taxed FD, an equity growth fund\'s tax treatment is generally:',o:['Worse','More efficient due to deferral and concessional LTCG','Identical','Always exempt'],a:1,e:'Equity growth funds defer tax and enjoy concessional LTCG, generally more tax-efficient than FDs.'},
+];
+
+// TOPIC 9 — Investor Services, KYC & Transactions (50 Q)
+const T9 = [
+{t:'t9',q:'KYC for mutual fund investors is:',o:['Optional','Mandatory before investing','Only above ₹1 crore','Only for NRIs'],a:1,e:'KYC is mandatory for all MF investors under PMLA/AML norms.'},
+{t:'t9',q:'A SIP allows an investor to:',o:['Invest a lump sum once','Invest fixed amounts at regular intervals','Withdraw fixed amounts','Switch AMCs automatically'],a:1,e:'SIP invests a fixed amount at regular intervals, building discipline and rupee-cost averaging.'},
+{t:'t9',q:'An SWP is used to:',o:['Invest regularly','Withdraw a fixed amount at regular intervals','Switch schemes','Avoid KYC'],a:1,e:'SWP withdraws fixed sums periodically — useful for regular cash flow such as in retirement.'},
+{t:'t9',q:'An STP moves money:',o:['Bank to scheme','From one scheme to another at intervals within the same fund house','AMC to custodian','Equity to bank'],a:1,e:'STP transfers set amounts periodically between schemes (e.g. liquid → equity) within a fund house.'},
+{t:'t9',q:'Rupee cost averaging via SIP works by:',o:['Buying more units when NAV is low, fewer when high','Always buying lowest','Guaranteeing profit','Timing the market'],a:0,e:'A fixed SIP amount buys more units at low prices and fewer at high prices, averaging cost.'},
+{t:'t9',q:'Nomination in a folio:',o:['Increases returns','Specifies who receives units on the investor\'s death','Reduces TER','Avoids KYC'],a:1,e:'Nomination eases transmission of units to the nominee on death.'},
+{t:'t9',q:'A switch transaction is:',o:['A redemption from one scheme + purchase into another','A change of bank','A change of nominee','A new SIP'],a:0,e:'A switch redeems one scheme and buys another — treated as redemption + purchase.'},
+{t:'t9',q:'The Consolidated Account Statement (CAS) provides:',o:['One scheme only','A combined view of holdings across fund houses by PAN','Commission details','AMC balance sheet'],a:1,e:'CAS consolidates an investor\'s holdings/transactions across AMCs, linked by PAN.'},
+{t:'t9',q:'KYC requires verification of:',o:['Only income','Identity and address (with PAN/Aadhaar etc.)','Only nominee','Only bank balance'],a:1,e:'KYC verifies identity and address using prescribed documents (PAN, address proof, etc.).'},
+{t:'t9',q:'A minor\'s folio is operated by:',o:['The minor','A guardian until the minor attains majority','The AMC','The distributor'],a:1,e:'A guardian operates a minor\'s folio until the minor reaches majority, after which the minor takes over.'},
+{t:'t9',q:'The main benefit of SIP for a salaried investor is:',o:['Market timing','Disciplined, automated investing and cost averaging','Guaranteed returns','No risk'],a:1,e:'SIP automates disciplined investing and averages cost across market cycles.'},
+{t:'t9',q:'A "trigger" facility lets an investor:',o:['Avoid KYC','Automate an action (e.g. redeem/switch) when a set condition is met','Guarantee returns','Increase NAV'],a:1,e:'Trigger facilities automate transactions when pre-set conditions (e.g. target value) are met.'},
+{t:'t9',q:'The bank mandate in a folio is used for:',o:['Setting NAV','Crediting redemption proceeds and debiting SIP installments','Custody','Audit'],a:1,e:'The registered bank account receives proceeds and is debited for SIPs.'},
+{t:'t9',q:'A redemption request is processed at:',o:['Face value','Applicable NAV (less exit load) per cut-off rules','Random price','Purchase price'],a:1,e:'Redemptions are processed at the applicable NAV (net of exit load) based on cut-off timing.'},
+{t:'t9',q:'KYC is now largely:',o:['Paper-only','Centralised/portable across SEBI-registered intermediaries','Per-scheme','Per-AMC only'],a:1,e:'Centralised KYC (via KRAs) makes it portable across SEBI-registered intermediaries.'},
+{t:'t9',q:'A "folio" is:',o:['A scheme','An investor\'s account with a fund house holding their units','A NAV','A distributor'],a:1,e:'A folio is the investor\'s account number with an AMC, holding their unit balances.'},
+{t:'t9',q:'A top-up SIP allows:',o:['Decreasing SIP only','Periodic increase of the SIP amount automatically','No change','Random changes'],a:1,e:'Top-up (step-up) SIP automatically increases the installment periodically, aiding goal achievement.'},
+{t:'t9',q:'Transmission of units occurs on:',o:['Redemption','Death of the unit-holder (to nominee/legal heir)','Switch','Purchase'],a:1,e:'Transmission passes units to the nominee or legal heir upon the holder\'s death.'},
+{t:'t9',q:'For joint holders, the mode of operation can be:',o:['Only single','Either single, jointly, or anyone-or-survivor as specified','Always joint','Never specified'],a:1,e:'Joint folios specify operation as single/jointly/anyone-or-survivor.'},
+{t:'t9',q:'The CAS is issued by:',o:['The distributor','Depositories/RTAs based on PAN-linked records','SEBI','The custodian'],a:1,e:'CAS is generated from PAN-linked records by depositories/RTAs and sent to investors.'},
+{t:'t9',q:'A key SIP advantage in volatile markets is:',o:['Avoiding losses entirely','Buying across price levels, smoothing entry cost','Guaranteed gains','No risk'],a:1,e:'SIP spreads purchases across price levels, smoothing the average entry cost.'},
+{t:'t9',q:'KYC documents typically include:',o:['Only a photo','PAN, address proof and photograph (per norms)','Only Aadhaar','Only bank statement'],a:1,e:'Standard KYC needs PAN, address proof and photograph, with in-person/e-verification.'},
+{t:'t9',q:'A dividend reinvestment (IDCW reinvestment) option:',o:['Pays cash out','Reinvests the declared IDCW into more units','Avoids tax','Has no NAV'],a:1,e:'IDCW reinvestment ploughs declared income back into the scheme as additional units (still taxable).'},
+{t:'t9',q:'An investor changing their address must:',o:['Open a new folio','Update KYC/folio records with the change','Redeem all units','Do nothing'],a:1,e:'Address changes are updated in KYC/folio records, reflecting across linked folios.'},
+{t:'t9',q:'A "systematic" approach (SIP/STP/SWP) primarily delivers:',o:['Guaranteed returns','Discipline and automation aligned to goals','No risk','Higher loads'],a:1,e:'Systematic plans bring discipline and automation to investing and withdrawals.'},
+{t:'t9',q:'The redemption proceeds are credited to:',o:['Any account','The registered bank account of the investor','The distributor','The custodian'],a:1,e:'Proceeds go to the investor\'s registered bank account for security.'},
+{t:'t9',q:'KYC modification (e.g. mobile/email) helps ensure:',o:['Higher returns','Investors receive statements and alerts correctly','Lower TER','No tax'],a:1,e:'Up-to-date contact details ensure investors get statements, alerts and communications.'},
+{t:'t9',q:'A guardian-operated minor folio converts to the minor\'s control:',o:['Never','On the minor attaining majority (with required formalities)','At redemption','At KYC'],a:1,e:'On attaining majority, the minor completes formalities and operates the folio independently.'},
+{t:'t9',q:'An SWP is particularly useful for:',o:['Accumulating wealth','Generating regular income (e.g. in retirement)','Avoiding KYC','Market timing'],a:1,e:'SWP suits investors needing periodic cash flow, such as retirees.'},
+{t:'t9',q:'The purpose of nomination is to:',o:['Increase NAV','Ensure smooth transmission of units to a chosen person on death','Reduce TER','Avoid tax'],a:1,e:'Nomination provides a clear, smooth path for units to pass on the holder\'s death.'},
+{t:'t9',q:'A "perpetual" SIP runs:',o:['For a fixed short term','Until the investor instructs it to stop','For one installment','Never'],a:1,e:'A perpetual SIP continues until the investor cancels it, avoiding renewal lapses.'},
+{t:'t9',q:'A common reason an SIP installment fails is:',o:['NAV change','Insufficient bank balance/mandate issue','Nomination','KYC done'],a:1,e:'Insufficient funds or mandate problems can cause an SIP installment to bounce.'},
+{t:'t9',q:'For NRIs, investments are governed additionally by:',o:['No rules','FEMA and relevant tax/TDS provisions','Only AMFI','Only the distributor'],a:1,e:'NRI investments must comply with FEMA and applicable tax/TDS provisions.'},
+{t:'t9',q:'An STP from a liquid fund to an equity fund is often used to:',o:['Avoid equity','Stagger market entry of a lump sum (reduce timing risk)','Guarantee returns','Avoid tax'],a:1,e:'STP staggers a lump sum\'s entry into equity, reducing the risk of investing all at one price.'},
+{t:'t9',q:'A redemption is "valid" for a day\'s NAV if received:',o:['Anytime','Before the cut-off time with all requirements met','After cut-off','Without KYC'],a:1,e:'A valid request received before the cut-off (with requirements met) gets that day\'s applicable NAV.'},
+{t:'t9',q:'CAS frequency is typically:',o:['Daily','Monthly (where there are transactions) and half-yearly otherwise','Yearly only','Never'],a:1,e:'CAS is generally sent monthly when transactions occur, and half-yearly otherwise.'},
+{t:'t9',q:'The investor\'s PAN serves as:',o:['A nominee','A unique key linking KYC and consolidating holdings','The NAV','The exit load'],a:1,e:'PAN is the key that links KYC and consolidates an investor\'s holdings (e.g. in CAS).'},
+{t:'t9',q:'A "switch" within the same fund house between schemes:',o:['Is tax-free','Is a redemption + purchase, with tax/load implications','Avoids KYC','Has no NAV'],a:1,e:'Even within one fund house, a switch is a taxable redemption plus a purchase.'},
+{t:'t9',q:'For operational ease, many investors use:',o:['Only branch visits','Online platforms and apps for transactions and statements','Only paper forms','No servicing'],a:1,e:'Online platforms enable convenient transactions, tracking and statements.'},
+{t:'t9',q:'A guardian for a minor must be:',o:['Anyone','A natural guardian or a court-appointed guardian','The distributor','The AMC'],a:1,e:'A minor folio is operated by a natural or court-appointed guardian.'},
+{t:'t9',q:'The bank account verification at onboarding helps prevent:',o:['Higher NAV','Fraud and ensures proceeds reach the right investor','Lower TER','Tax'],a:1,e:'Verifying the bank account protects against fraud and misdirected proceeds.'},
+{t:'t9',q:'An investor wanting to pause investing can:',o:['Only redeem all','Stop/pause the SIP as per the facility','Do nothing','Change AMC'],a:1,e:'SIPs can be paused or stopped per the available facility, without redeeming holdings.'},
+{t:'t9',q:'The most efficient way to invest a windfall while reducing timing risk is often:',o:['Lump sum at once into equity','STP from a liquid fund into equity over time','SWP','Avoid investing'],a:1,e:'An STP staggers the windfall\'s entry into equity, reducing single-point timing risk.'},
+{t:'t9',q:'Updating nomination is advisable after:',o:['Never','Major life events (marriage, childbirth, etc.)','Every NAV change','KYC only'],a:1,e:'Nomination should be reviewed/updated after major life events to stay current.'},
+{t:'t9',q:'A "minor turned major" must submit:',o:['Nothing','Updated KYC/bank/signature details to operate independently','Only PAN','Only nomination'],a:1,e:'On majority, the investor updates KYC, bank and signature records to take control of the folio.'},
+{t:'t9',q:'The benefit of consolidating via CAS is:',o:['Higher returns','A single, periodic view of all MF holdings for tracking','Lower TER','No tax'],a:1,e:'CAS gives investors one consolidated, periodic statement to track all MF holdings.'},
+{t:'t9',q:'A redemption can be:',o:['Only full','Full or partial (specified units or amount)','Only at maturity','Only via switch'],a:1,e:'Investors may redeem fully or partially, by units or amount, subject to minimums.'},
+{t:'t9',q:'For an investor seeking automated goal-based investing, the best tool is:',o:['One-time lump sum','A goal-aligned SIP (optionally with step-up)','SWP','Avoiding mutual funds'],a:1,e:'A goal-aligned SIP (optionally step-up) automates disciplined accumulation toward a goal.'},
+{t:'t9',q:'The overarching aim of investor-servicing facilities is to:',o:['Increase loads','Make investing convenient, disciplined and transparent','Hide information','Guarantee returns'],a:1,e:'Servicing facilities make investing convenient, disciplined and transparent for investors.'},
+{t:'t9',q:'KYC, nomination and a verified bank mandate together ensure:',o:['Higher NAV','Compliant onboarding and smooth, secure servicing','Lower TER','No tax'],a:1,e:'These foundational steps ensure compliant, secure and smooth investor servicing.'},
+];
+
+// TOPIC 10 — Risk, Return & Performance (50 Q)
+const T10 = [
+{t:'t10',q:'Standard deviation measures:',o:['Average return','Total volatility/variability of returns','Credit quality','Liquidity'],a:1,e:'Standard deviation measures how much returns fluctuate around the mean — total risk.'},
+{t:'t10',q:'Beta measures a fund\'s:',o:['Absolute return','Volatility relative to its benchmark/market','Expense ratio','Credit risk'],a:1,e:'Beta gauges sensitivity to the market: >1 more volatile, <1 less volatile than the market.'},
+{t:'t10',q:'The Sharpe ratio measures:',o:['Gross return only','Return per unit of total risk','Credit risk','Liquidity'],a:1,e:'Sharpe = (return − risk-free rate) ÷ standard deviation; higher is better risk-adjusted return.'},
+{t:'t10',q:'Credit risk in a debt fund is the risk that:',o:['Rates rise','An issuer defaults on principal/interest','NAV is late','The fund closes'],a:1,e:'Credit risk is issuer default risk; lower-rated paper carries more of it.'},
+{t:'t10',q:'Interest-rate risk means:',o:['Bond prices fall when rates rise','Bond prices rise when rates rise','No relationship','Only equity affected'],a:0,e:'Bond prices move inversely to rates; rising rates lower bond/debt-fund prices.'},
+{t:'t10',q:'A benchmark is used to:',o:['Guarantee returns','Provide a reference to evaluate fund performance','Set NAV','Compute exit load'],a:1,e:'Benchmarks are the yardstick to judge whether a fund added value.'},
+{t:'t10',q:'Tracking error is most relevant for:',o:['Active equity funds','Index funds/ETFs (how closely they track the benchmark)','Liquid funds','ELSS'],a:1,e:'Tracking error measures a passive fund\'s deviation from its benchmark.'},
+{t:'t10',q:'Alpha represents:',o:['Market return','Return above (or below) what beta-adjusted benchmark would predict','Risk-free rate','Volatility'],a:1,e:'Alpha is the excess return a manager generates over the risk/beta-adjusted benchmark.'},
+{t:'t10',q:'Higher standard deviation implies:',o:['Lower risk','Higher variability/risk of returns','No risk','Guaranteed returns'],a:1,e:'A higher standard deviation means returns swing more widely — higher risk.'},
+{t:'t10',q:'A fund with beta of 1.2 is expected to:',o:['Move less than the market','Move ~20% more than the market','Be risk-free','Track debt'],a:1,e:'Beta 1.2 implies roughly 20% greater movement than the market, up or down.'},
+{t:'t10',q:'Duration in a debt fund measures:',o:['Credit quality','Sensitivity of price to interest-rate changes','Liquidity','Equity exposure'],a:1,e:'Duration measures how much a bond/debt-fund\'s price changes for a given rate move.'},
+{t:'t10',q:'Longer duration means:',o:['Lower rate sensitivity','Higher sensitivity to interest-rate changes','No risk','Equity-like risk'],a:1,e:'Longer-duration funds are more sensitive to rate changes — higher interest-rate risk.'},
+{t:'t10',q:'A higher Sharpe ratio indicates:',o:['Worse risk-adjusted return','Better risk-adjusted return','Higher cost','Lower return'],a:1,e:'A higher Sharpe ratio means more return earned per unit of total risk.'},
+{t:'t10',q:'Systematic risk is:',o:['Company-specific','Market-wide and non-diversifiable','Zero for equity','Eliminated by one stock'],a:1,e:'Systematic (market) risk affects the whole market and cannot be diversified away.'},
+{t:'t10',q:'Unsystematic risk can be reduced by:',o:['Holding one stock','Diversification','Leverage','Ignoring it'],a:1,e:'Diversification reduces company/asset-specific (unsystematic) risk.'},
+{t:'t10',q:'A fund\'s return should be evaluated:',o:['In isolation','Relative to its benchmark, category and the risk taken','Only absolutely','Only short-term'],a:1,e:'Performance is best judged against benchmark, peers and the risk assumed.'},
+{t:'t10',q:'CAGR (Compound Annual Growth Rate) is useful because it:',o:['Ignores time','Annualises returns over a multi-year period for comparison','Equals absolute return','Sets NAV'],a:1,e:'CAGR annualises multi-year returns, enabling fair comparison across periods/funds.'},
+{t:'t10',q:'Liquidity risk in a fund refers to:',o:['Rate changes','Difficulty selling holdings without affecting price','Credit default','Equity beta'],a:1,e:'Liquidity risk is the difficulty of selling holdings quickly without price impact.'},
+{t:'t10',q:'A fund consistently beating its benchmark over cycles shows:',o:['Luck only','Potential manager skill (alpha generation)','Higher TER always','No information'],a:1,e:'Consistent benchmark-beating across cycles may indicate genuine manager skill (alpha).'},
+{t:'t10',q:'Rolling returns help by:',o:['Showing one point only','Revealing consistency of returns across many overlapping periods','Setting NAV','Computing TER'],a:1,e:'Rolling returns assess consistency by measuring returns across many overlapping windows.'},
+{t:'t10',q:'A debt fund\'s primary risks are:',o:['Only equity risk','Credit risk and interest-rate risk','No risk','Only liquidity'],a:1,e:'Debt funds mainly face credit risk (default) and interest-rate (duration) risk.'},
+{t:'t10',q:'A point-to-point return can mislead because it:',o:['Is always accurate','Depends heavily on the chosen start and end dates','Ignores NAV','Equals CAGR'],a:1,e:'Point-to-point returns can be skewed by favourable start/end dates; rolling returns are more robust.'},
+{t:'t10',q:'Standard deviation and beta together describe a fund\'s:',o:['Cost','Risk profile (total and market-relative)','Tax','Liquidity only'],a:1,e:'SD captures total volatility; beta captures market-relative volatility — together, the risk profile.'},
+{t:'t10',q:'A higher-yielding debt fund usually carries:',o:['Lower credit risk','Higher credit and/or interest-rate risk','No risk','Equity risk only'],a:1,e:'Higher yield generally compensates for higher credit and/or duration risk.'},
+{t:'t10',q:'The risk-free rate proxy in India is typically:',o:['Equity index','Government securities yield','Corporate bond yield','Gold price'],a:1,e:'Government securities (sovereign) yields proxy the risk-free rate.'},
+{t:'t10',q:'A fund\'s benchmark should be:',o:['Random','Appropriate to its category and strategy','The riskiest index','Always the Sensex'],a:1,e:'The benchmark must fit the fund\'s category and mandate for a fair comparison.'},
+{t:'t10',q:'Volatility is best tolerated by investors with:',o:['Short horizons','Long horizons and higher risk appetite','No risk appetite','Immediate needs'],a:1,e:'Long horizons and higher risk appetite allow investors to ride out volatility.'},
+{t:'t10',q:'A low tracking error in an index fund is:',o:['Bad','Good (tight replication of the benchmark)','Irrelevant','A sign of active risk'],a:1,e:'Low tracking error means the index fund closely replicates its benchmark — desirable.'},
+{t:'t10',q:'Maximum drawdown measures:',o:['Average return','The largest peak-to-trough fall over a period','TER','Liquidity'],a:1,e:'Max drawdown is the worst peak-to-trough decline, indicating downside severity.'},
+{t:'t10',q:'A fund\'s past performance:',o:['Guarantees the future','Is informative but not a guarantee of future returns','Is irrelevant','Sets NAV'],a:1,e:'Past performance informs analysis but does not guarantee future outcomes.'},
+{t:'t10',q:'For comparing funds, returns should be:',o:['Cherry-picked periods','Standardised (e.g. CAGR over the same periods, same category)','Random','Absolute only'],a:1,e:'Fair comparison uses standardised returns over the same periods within the same category.'},
+{t:'t10',q:'Concentration risk arises when a fund:',o:['Diversifies widely','Holds large positions in few securities/sectors','Holds only G-secs','Tracks an index'],a:1,e:'Concentration risk comes from large exposures to few securities/sectors.'},
+{t:'t10',q:'A higher beta fund in a falling market will likely:',o:['Fall less','Fall more than the market','Rise','Stay flat'],a:1,e:'High-beta funds amplify market moves — falling more in down markets (and rising more in up markets).'},
+{t:'t10',q:'The Sortino ratio refines Sharpe by:',o:['Ignoring risk','Penalising only downside volatility','Using beta','Ignoring returns'],a:1,e:'Sortino uses downside deviation, focusing on harmful (downside) volatility only.'},
+{t:'t10',q:'A debt fund\'s NAV is most affected by a rate cut when its duration is:',o:['Very short','Long','Zero','Negative'],a:1,e:'Longer-duration funds gain more when rates fall (and lose more when rates rise).'},
+{t:'t10',q:'Risk and return are related such that:',o:['Higher return needs lower risk','Higher expected return generally requires accepting higher risk','They are unrelated','Risk guarantees return'],a:1,e:'The risk-return trade-off: higher expected returns generally demand higher risk.'},
+{t:'t10',q:'Evaluating a fund only on 1-month return is poor because:',o:['It is too long','Short periods are noisy and unrepresentative of skill','It is accurate','It equals CAGR'],a:1,e:'Short-period returns are noisy; longer, consistent track records matter more.'},
+{t:'t10',q:'A fund\'s "risk-adjusted return" answers:',o:['How much return only','How much return per unit of risk taken','The TER','The NAV'],a:1,e:'Risk-adjusted measures (Sharpe, etc.) show return earned relative to the risk taken.'},
+{t:'t10',q:'Diversification across asset classes helps because:',o:['They always move together','Different assets often respond differently to conditions, smoothing the portfolio','It removes all risk','It guarantees return'],a:1,e:'Low/uneven correlation across assets smooths overall portfolio volatility.'},
+{t:'t10',q:'A scheme\'s information ratio measures:',o:['Total return','Active return per unit of active risk vs the benchmark','TER','Liquidity'],a:1,e:'Information ratio = active return ÷ tracking error, gauging consistency of outperformance.'},
+{t:'t10',q:'For a conservative investor, the priority metric is often:',o:['Highest beta','Lower volatility/drawdown and capital stability','Highest return only','Most concentration'],a:1,e:'Conservative investors prioritise low volatility, limited drawdown and capital stability.'},
+{t:'t10',q:'A fund manager generating positive alpha has:',o:['Underperformed','Added value above the risk-adjusted benchmark','Tracked an index','Taken no risk'],a:1,e:'Positive alpha means returns exceed what the benchmark/risk would predict — value added.'},
+{t:'t10',q:'The main risk in equity funds is:',o:['Credit default','Market (price) risk and volatility','None','Interest-rate only'],a:1,e:'Equity funds face market/price risk and volatility as their primary risk.'},
+{t:'t10',q:'When comparing a debt fund\'s risk, you examine:',o:['Only return','Credit quality of holdings and portfolio duration','TER only','NAV level'],a:1,e:'Debt risk assessment looks at credit quality and duration (rate sensitivity).'},
+{t:'t10',q:'A fund\'s volatility being higher than peers\' suggests:',o:['Lower risk','Higher risk (greater return swings)','No risk','Lower return always'],a:1,e:'Higher volatility than peers indicates greater risk through larger return swings.'},
+{t:'t10',q:'The benchmark-relative metric for a passive fund\'s quality is:',o:['Alpha','Tracking error (lower is better)','Beta only','TER only'],a:1,e:'For passive funds, low tracking error signals high-quality replication of the benchmark.'},
+{t:'t10',q:'A balanced view of a fund considers:',o:['Only returns','Returns, risk, consistency, costs and suitability','Only TER','Only NAV'],a:1,e:'Holistic evaluation weighs returns, risk, consistency, costs and fit with investor needs.'},
+{t:'t10',q:'CAGR vs absolute return: CAGR is preferred for multi-year horizons because it:',o:['Ignores compounding','Accounts for compounding and annualises','Is always higher','Equals NAV'],a:1,e:'CAGR reflects compounding and annualises returns, enabling proper multi-year comparison.'},
+{t:'t10',q:'Risk in mutual funds is ultimately borne by:',o:['The AMC','The investor','The trustee','The custodian'],a:1,e:'Investors bear the investment risk; the AMC manages but does not guarantee outcomes.'},
+{t:'t10',q:'The best single takeaway on performance evaluation is:',o:['Chase last month\'s topper','Assess consistent, risk-adjusted, cost-aware performance against the right benchmark','Ignore risk','Use only absolute return'],a:1,e:'Sound evaluation is consistent, risk-adjusted and cost-aware, benchmarked appropriately.'},
+];
+
+// TOPIC 11 — Scheme Selection (50 Q)
+const T11 = [
+{t:'t11',q:'When selecting an equity fund, the primary considerations are:',o:['Last month\'s return only','Objective-fit, consistency across cycles, risk and peer/benchmark comparison','Brochure design','Distributor commission'],a:1,e:'Selection weighs objective-fit, long-term consistency, risk and peer/benchmark comparison.'},
+{t:'t11',q:'For a few-days parking need, the suitable category is:',o:['Small-cap','Liquid/overnight fund','ELSS','Gilt fund'],a:1,e:'Liquid/overnight funds suit very short horizons with low risk and high liquidity.'},
+{t:'t11',q:'Past performance, when selecting a fund:',o:['Guarantees future returns','Is one input but not a guarantee','Is irrelevant','Sets NAV'],a:1,e:'Past performance informs but does not guarantee future results.'},
+{t:'t11',q:'For a 10+ year goal with high risk appetite, suitable funds are:',o:['Liquid funds','Diversified equity funds','Overnight funds','Only gilt funds'],a:1,e:'Long horizons and risk appetite favour diversified equity for growth.'},
+{t:'t11',q:'Between two similar schemes, a lower expense ratio is:',o:['Always bad','Generally favourable (more net return)','Irrelevant','A red flag'],a:1,e:'Lower TER leaves more return for the investor, all else equal.'},
+{t:'t11',q:'A first-time, risk-averse investor is best matched with:',o:['Small-cap fund','A conservative hybrid or short-duration debt fund','Sectoral fund','Credit risk fund'],a:1,e:'Lower-volatility options suit risk-averse beginners.'},
+{t:'t11',q:'Consistency of returns is assessed using:',o:['One-day return','Rolling returns across many periods','The brochure','TER only'],a:1,e:'Rolling returns reveal consistency across overlapping periods, better than a single window.'},
+{t:'t11',q:'The fund\'s objective should:',o:['Be ignored','Match the investor\'s goal and risk profile','Always be aggressive','Be irrelevant'],a:1,e:'The scheme objective must align with the investor\'s goal and risk profile.'},
+{t:'t11',q:'For a 2–3 year goal, the suitable tilt is:',o:['Aggressive equity','Conservative/short-duration options','100% small-cap','Illiquid assets'],a:1,e:'Shorter horizons favour lower-volatility, more liquid options to protect the goal.'},
+{t:'t11',q:'Selecting a debt fund requires examining:',o:['Only return','Credit quality and duration vs the investor\'s horizon/risk','Brochure','Distributor'],a:1,e:'Debt selection matches credit quality and duration to the investor\'s horizon and risk.'},
+{t:'t11',q:'Chasing the previous year\'s top performer is risky because:',o:['It always repeats','Past toppers may not repeat; mean reversion and changing conditions matter','It is guaranteed','It has no risk'],a:1,e:'Top performers often do not repeat; selection should be holistic, not return-chasing.'},
+{t:'t11',q:'For regular income with moderate risk, suitable options include:',o:['Small-cap funds','SWP from a balanced/hybrid or suitable debt fund','Sectoral funds','Overnight only'],a:1,e:'An SWP from a hybrid/suitable debt fund can provide moderate-risk regular income.'},
+{t:'t11',q:'A fund\'s suitability ultimately depends on:',o:['Its NAV level','The investor\'s goal, horizon and risk profile','The distributor\'s target','The brochure'],a:1,e:'Suitability is a function of the investor\'s goal, horizon and risk profile.'},
+{t:'t11',q:'For tax-saving with equity exposure (old regime), select:',o:['Liquid fund','ELSS','Gilt fund','Overnight fund'],a:1,e:'ELSS gives 80C benefit (old regime) with equity exposure and a 3-year lock-in.'},
+{t:'t11',q:'A larger AUM in a small-cap fund may:',o:['Always help','Pose liquidity challenges in deploying into small stocks','Guarantee returns','Lower risk to zero'],a:1,e:'Very large AUM can make it harder to deploy efficiently in less-liquid small-caps.'},
+{t:'t11',q:'When two equity funds have similar returns, prefer the one with:',o:['Higher volatility','Better risk-adjusted return and lower cost','Higher TER','More concentration'],a:1,e:'Better risk-adjusted return and lower cost make a fund preferable, returns being similar.'},
+{t:'t11',q:'A sectoral fund is suitable only for investors who:',o:['Want low risk','Understand and accept high concentration risk for a specific view','Need liquidity','Avoid equity'],a:1,e:'Sectoral funds carry concentration risk, suiting only those with conviction and risk tolerance.'},
+{t:'t11',q:'The investment horizon should drive:',o:['The distributor choice','The asset class and category selection','The NAV','The custodian'],a:1,e:'Horizon is a primary driver of suitable asset class and category.'},
+{t:'t11',q:'For an emergency fund, select:',o:['Small-cap equity','Liquid/low-risk funds with high liquidity','ELSS','Sectoral'],a:1,e:'Emergency funds need liquidity and stability — liquid/low-risk funds fit.'},
+{t:'t11',q:'A fund manager\'s tenure and process matter because:',o:['They don\'t','Consistency of process and stable management support repeatable performance','NAV depends on it','TER depends on it'],a:1,e:'A stable, disciplined process and management continuity support more repeatable outcomes.'},
+{t:'t11',q:'Comparing funds across categories is:',o:['Fair','Misleading; compare within the same category','Always correct','Required'],a:1,e:'Funds should be compared within the same category for a fair assessment.'},
+{t:'t11',q:'For a conservative retiree needing stability and some income, suitable choices are:',o:['Small-cap equity','Conservative hybrid/short-duration debt with SWP','Sectoral funds','Credit risk funds'],a:1,e:'Stability-and-income needs suit conservative hybrid/short-duration debt, possibly with SWP.'},
+{t:'t11',q:'The single biggest error in fund selection is often:',o:['Considering risk','Chasing recent returns without regard to suitability','Checking cost','Diversifying'],a:1,e:'Return-chasing without suitability is a common, costly selection error.'},
+{t:'t11',q:'A scheme\'s portfolio quality is judged by:',o:['NAV only','Holdings\' quality (credit/cap), diversification and alignment to mandate','Brochure','Distributor'],a:1,e:'Portfolio quality reflects holdings\' credit/cap profile, diversification and mandate alignment.'},
+{t:'t11',q:'For a 5-year goal with moderate risk, suitable funds are:',o:['Pure small-cap','Balanced/hybrid or large-cap-tilted equity','Overnight only','Credit risk only'],a:1,e:'A 5-year, moderate-risk goal suits balanced/hybrid or large-cap-tilted equity.'},
+{t:'t11',q:'Expense ratio matters in selection because:',o:['It boosts returns','It is a recurring cost drag on net returns','It sets NAV','It is the load'],a:1,e:'TER is a recurring drag; lower cost improves net returns over time.'},
+{t:'t11',q:'A thematic fund should form:',o:['The core of a portfolio','A small satellite allocation for those who understand the theme','100% of equity','The emergency fund'],a:1,e:'Thematic funds suit small satellite allocations, not the core, due to concentration.'},
+{t:'t11',q:'For very short horizons, the priority is:',o:['Maximum growth','Capital stability and liquidity','High beta','Concentration'],a:1,e:'Short horizons prioritise stability and liquidity over growth.'},
+{t:'t11',q:'Diversifying across a few well-chosen funds helps:',o:['Increase cost only','Spread style/manager risk without over-diversifying','Guarantee returns','Avoid tax'],a:1,e:'A few well-chosen funds spread style/manager risk; over-diversification dilutes benefit.'},
+{t:'t11',q:'Selecting an index fund focuses on:',o:['Highest past alpha','Low tracking error and low cost','Highest TER','Most concentration'],a:1,e:'For index funds, low tracking error and low cost are the key selection criteria.'},
+{t:'t11',q:'A fund\'s benchmark comparison tells you:',o:['Nothing','Whether it has added value relative to its market','The TER','The custodian'],a:1,e:'Benchmark comparison shows whether the fund outperformed its relevant market.'},
+{t:'t11',q:'For a goal 1 year away, equity is:',o:['Ideal','Generally unsuitable due to volatility','Risk-free','Required'],a:1,e:'A 1-year horizon is too short for equity\'s volatility; safer options are appropriate.'},
+{t:'t11',q:'A suitable approach for a lump sum into equity to reduce timing risk is:',o:['All at once always','Staggering via STP from a liquid fund','SWP','Avoiding equity'],a:1,e:'An STP staggers a lump sum\'s entry into equity, reducing single-point timing risk.'},
+{t:'t11',q:'A fund\'s consistency is more reliable than:',o:['Risk','A single stellar year','Cost','Diversification'],a:1,e:'Consistency across periods is more reliable than one exceptional year.'},
+{t:'t11',q:'For capital preservation with modest returns, select:',o:['Small-cap','High-quality short-duration debt/liquid funds','Sectoral','Credit risk'],a:1,e:'Capital preservation suits high-quality short-duration/liquid debt funds.'},
+{t:'t11',q:'A new fund offer (NFO) should be evaluated on:',o:['Hype','Its strategy, fit to goals and the AMC\'s track record (no past performance yet)','Low NAV ₹10','Distributor push'],a:1,e:'NFOs lack track records; judge strategy fit and AMC pedigree, not the ₹10 "low NAV".'},
+{t:'t11',q:'The "low NAV is cheaper" belief in NFOs is:',o:['Correct','A misconception; NAV level does not indicate value','Always true','A selection rule'],a:1,e:'A ₹10 NFO NAV is not "cheap"; returns depend on percentage growth, not the NAV level.'},
+{t:'t11',q:'For an aggressive young investor, a suitable core is:',o:['Liquid funds','Diversified/flexi-cap equity','Overnight funds','Credit risk funds'],a:1,e:'Aggressive young investors can anchor on diversified/flexi-cap equity for growth.'},
+{t:'t11',q:'When an investor\'s risk profile is unclear, the distributor should:',o:['Guess','Assess it properly before recommending','Recommend the riskiest','Recommend the cheapest'],a:1,e:'A proper risk-profiling exercise must precede any recommendation.'},
+{t:'t11',q:'Cost, consistency and suitability together drive:',o:['Random selection','Sound, investor-appropriate fund selection','Highest commission','Maximum churn'],a:1,e:'These three pillars underpin sound, investor-appropriate selection.'},
+{t:'t11',q:'A debt fund for a 6-month horizon should have:',o:['Long duration','Short duration matching the horizon and high credit quality','Equity exposure','Maximum risk'],a:1,e:'Match duration to the 6-month horizon with high credit quality to limit risk.'},
+{t:'t11',q:'Selecting based on a friend\'s tip is:',o:['Best practice','Unsuitable; selection must fit the individual investor','Required','Risk-free'],a:1,e:'Selection must fit the individual\'s goals/risk — not be based on others\' tips.'},
+{t:'t11',q:'For a moderate investor wanting one-fund simplicity, consider:',o:['Sectoral fund','A balanced/hybrid or multi-asset fund','Credit risk fund','Overnight only'],a:1,e:'A balanced/hybrid or multi-asset fund offers a simple, moderate-risk one-fund option.'},
+{t:'t11',q:'The role of the benchmark in selection is to:',o:['Set NAV','Provide context for the fund\'s risk and return','Replace analysis','Compute TER'],a:1,e:'The benchmark contextualises whether the fund\'s risk/return is competitive.'},
+{t:'t11',q:'A fund with very high turnover may:',o:['Reduce costs','Incur higher transaction costs/taxes within the portfolio','Guarantee returns','Lower risk'],a:1,e:'High portfolio turnover can raise internal costs/taxes, potentially dragging returns.'},
+{t:'t11',q:'A suitable selection always begins with:',o:['The hottest fund','Understanding the investor\'s goal, horizon and risk profile','The lowest NAV','The highest commission'],a:1,e:'Selection starts from the investor\'s goal, horizon and risk profile.'},
+{t:'t11',q:'For long-term passive investing at low cost, choose:',o:['Active sectoral funds','Index funds/ETFs with low tracking error and cost','Credit risk funds','Overnight funds'],a:1,e:'Low-cost index funds/ETFs with low tracking error suit long-term passive investing.'},
+{t:'t11',q:'A diversified equity fund vs a sectoral fund offers:',o:['More concentration','Broader diversification and generally lower concentration risk','Guaranteed returns','No equity risk'],a:1,e:'Diversified equity funds spread risk more broadly than concentrated sectoral funds.'},
+{t:'t11',q:'When in doubt between similar funds, the tie-breakers are:',o:['Brochure and tips','Cost, consistency and risk-adjusted performance','Highest NAV','Highest commission'],a:1,e:'Cost, consistency and risk-adjusted performance are sound tie-breakers.'},
+{t:'t11',q:'The ultimate test of a good selection is:',o:['It pays the most commission','It fits the investor\'s goal, horizon and risk at reasonable cost','It has the lowest NAV','It is the newest'],a:1,e:'A good selection genuinely fits the investor\'s needs at a reasonable cost.'},
+{t:'t11',q:'Reviewing selected funds periodically is:',o:['Unnecessary','Important to ensure continued suitability and performance','Only at exit','Only at onboarding'],a:1,e:'Periodic review keeps the portfolio aligned to goals and performance expectations.'},
+];
+
+// TOPIC 12 — Financial Planning & Model Portfolios (50 Q)
+const T12 = [
+{t:'t12',q:'Financial planning is best described as:',o:['Picking the best-performing fund','A process of meeting life goals through proper management of finances','Day trading for quick profit','A way to avoid all taxes'],a:1,e:'Financial planning aligns saving and investing with the investor\u2019s life goals, risk profile and time horizon \u2014 a holistic, goal-based process.'},
+{t:'t12',q:'Asset allocation refers to:',o:['Choosing a single fund','Distributing investments across asset classes per goals and risk','Timing the market precisely','Avoiding diversification'],a:1,e:'Asset allocation spreads money across equity, debt, gold etc. in line with the investor\u2019s goals and risk appetite.'},
+{t:'t12',q:'A young investor with a long horizon and stable income can typically afford:',o:['A more aggressive, equity-tilted allocation','Only fixed deposits','No equity at all','100% gold'],a:0,e:'Long horizon plus stable income allows greater equity exposure, as there is time to ride out volatility for higher growth.'},
+{t:'t12',q:'The "model portfolio" approach helps a distributor by:',o:['Guaranteeing returns','Offering a structured allocation template aligned to risk profiles','Avoiding KYC','Removing all risk'],a:1,e:'Model portfolios map risk profiles (conservative/moderate/aggressive) to suggested allocations \u2014 a disciplined starting framework to tailor per investor.'},
+{t:'t12',q:'Rebalancing a portfolio means:',o:['Never changing the allocation','Periodically realigning holdings back to target allocation','Selling everything','Adding only one asset'],a:1,e:'As markets move, allocations drift from targets; rebalancing restores them, enforcing a buy-low/sell-high discipline.'},
+{t:'t12',q:'An emergency fund should ideally be held in:',o:['Small-cap equity','Liquid, low-risk instruments accessible at short notice','ELSS','Real estate'],a:1,e:'Emergency funds need liquidity and capital stability \u2014 liquid funds or similar low-risk avenues suit best.'},
+{t:'t12',q:'The first step in the financial planning process is generally to:',o:['Buy a product','Establish the client relationship and gather data on goals and finances','Redeem all investments','Pick the top fund'],a:1,e:'Planning begins with understanding the client \u2014 goals, income, expenses, assets, liabilities and risk profile \u2014 before any product is chosen.'},
+{t:'t12',q:'"Goal-based investing" means:',o:['Investing without any objective','Mapping specific investments to specific financial goals','Chasing the highest return only','Avoiding all planning'],a:1,e:'Each goal (retirement, child\u2019s education, home) gets a tailored investment plan based on its horizon and importance.'},
+{t:'t12',q:'A conservative investor\u2019s model portfolio typically has:',o:['Predominantly equity','A higher allocation to debt and lower to equity','100% small-cap','Only gold'],a:1,e:'Conservative profiles tilt towards debt/stable assets with limited equity, prioritising capital preservation over growth.'},
+{t:'t12',q:'An aggressive investor\u2019s model portfolio typically has:',o:['Mostly liquid funds','A higher allocation to equity','Only government bonds','Only fixed deposits'],a:1,e:'Aggressive profiles carry a larger equity allocation, accepting higher volatility for higher long-term return potential.'},
+{t:'t12',q:'Why does asset allocation matter more than individual fund selection for long-term outcomes?',o:['It does not matter','It is a major driver of portfolio risk and return over time','Funds are all identical','SEBI mandates it'],a:1,e:'Studies suggest asset allocation explains a large share of long-term portfolio variability \u2014 the equity/debt mix matters more than picking the single best fund.'},
+{t:'t12',q:'A "life-cycle" approach to allocation suggests that as an investor ages, equity exposure should generally:',o:['Increase','Decrease in favour of more stable assets','Stay at 100%','Become zero immediately'],a:1,e:'As horizon shortens with age, the typical guidance is to reduce equity and increase stable assets to protect accumulated wealth.'},
+{t:'t12',q:'For a goal that is 2 years away, the suitable allocation is generally:',o:['Mostly equity','Mostly debt/low-risk','100% small-cap','Leveraged equity'],a:1,e:'Short-horizon goals need capital stability; debt/low-risk allocation reduces the chance of a market fall hurting the goal.'},
+{t:'t12',q:'Contingency (emergency) planning typically recommends keeping aside:',o:['No reserve','Several months of expenses in liquid form','All wealth in equity','Only gold'],a:1,e:'A common guideline is to keep several months\u2019 worth of expenses in liquid, accessible form for emergencies before investing for goals.'},
+{t:'t12',q:'Insurance fits into financial planning primarily as:',o:['An investment for high returns','Risk protection (life, health) for the family\u2019s financial security','A substitute for mutual funds','A tax-only product'],a:1,e:'Insurance is for protection \u2014 covering life and health risks \u2014 not primarily an investment; planning separates protection from wealth creation.'},
+{t:'t12',q:'A "comprehensive financial plan" usually covers:',o:['Only mutual funds','Goals, cash flow, insurance, investments, tax and estate aspects','Only tax saving','Only one product'],a:1,e:'A holistic plan addresses goals, budgeting, contingency, insurance, investments, tax and estate/succession aspects together.'},
+{t:'t12',q:'The benefit of rebalancing is that it:',o:['Eliminates risk','Maintains the intended risk level and instils discipline','Guarantees higher returns','Avoids all taxes'],a:1,e:'Rebalancing keeps the portfolio at its intended risk level and naturally trims winners/adds to laggards \u2014 a disciplined process.'},
+{t:'t12',q:'In planning, "risk profiling" is used to:',o:['Set the NAV','Assess the investor\u2019s risk capacity and risk appetite','Compute the TER','Choose the custodian'],a:1,e:'Risk profiling gauges both the ability (capacity) and willingness (appetite) to take risk, guiding suitable allocation.'},
+{t:'t12',q:'A model portfolio should be:',o:['Applied identically to everyone','Used as a starting template and customised to the individual','Ignored entirely','Changed daily'],a:1,e:'Model portfolios are templates by risk profile; they must be tailored to each investor\u2019s specific goals and circumstances.'},
+{t:'t12',q:'For retirement planning, a key risk to address is:',o:['Too much liquidity','Longevity risk \u2014 outliving one\u2019s corpus','Excess returns','Low expense ratios'],a:1,e:'Longevity risk \u2014 living longer than the corpus lasts \u2014 is central; retirement plans must balance income, growth and inflation protection.'},
+{t:'t12',q:'Inflation must be factored into long-term goals because:',o:['It increases corpus automatically','Future costs (e.g. education, retirement) will be much higher than today','It reduces required savings','It is irrelevant for goals'],a:1,e:'Goal amounts must be inflated to their future cost; ignoring inflation leads to under-saving for long-term goals.'},
+{t:'t12',q:'A distributor recommending a portfolio must ensure it is:',o:['The highest commission option','Suitable for the investor\u2019s goals and risk profile','The newest scheme','The same for all clients'],a:1,e:'Suitability is paramount \u2014 recommendations must fit the individual\u2019s goals, horizon and risk profile, per the code of conduct.'},
+{t:'t12',q:'Which is an example of a long-term financial goal?',o:['Next month\u2019s rent','A vacation in 3 months','Retirement in 25 years','This week\u2019s groceries'],a:2,e:'Retirement decades away is a long-term goal, suited to growth-oriented (equity-tilted) allocation.'},
+{t:'t12',q:'Tax planning within financial planning aims to:',o:['Evade taxes illegally','Legally optimise tax to improve post-tax returns','Maximise tax paid','Avoid filing returns'],a:1,e:'Tax planning legally uses available provisions (e.g. ELSS under 80C in the old regime) to improve post-tax outcomes \u2014 not evasion.'},
+{t:'t12',q:'Estate planning is concerned with:',o:['Daily trading','Orderly transfer of wealth to heirs (wills, nomination)','Choosing the best fund','Setting the NAV'],a:1,e:'Estate planning ensures smooth transfer of assets to intended heirs via tools like wills and nominations.'},
+{t:'t12',q:'SIPs support financial planning by:',o:['Guaranteeing returns','Instilling disciplined, regular investing aligned to goals','Avoiding market risk','Removing the need for allocation'],a:1,e:'SIPs build discipline and rupee-cost averaging, helping investors steadily accumulate towards goals.'},
+{t:'t12',q:'A "moderate" risk profile portfolio typically features:',o:['100% equity','A balanced mix of equity and debt','100% liquid funds','Only gold'],a:1,e:'Moderate profiles use a balanced equity-debt blend, seeking growth with controlled volatility.'},
+{t:'t12',q:'When a goal nears (e.g. 1\u20132 years away), a prudent step is to:',o:['Increase equity sharply','Gradually shift the corpus to safer assets to protect gains','Stop the plan','Borrow more'],a:1,e:'As a goal approaches, moving from equity to safer assets protects accumulated value from a late market fall.'},
+{t:'t12',q:'A financial plan should be reviewed:',o:['Never','Periodically and on major life events','Only at maturity','Daily'],a:1,e:'Plans need periodic review and updates when circumstances change (marriage, job change, new goals) to stay on track.'},
+{t:'t12',q:'The role of debt funds in a model portfolio is mainly to:',o:['Maximise risk','Provide stability and reduce overall portfolio volatility','Guarantee high returns','Replace insurance'],a:1,e:'Debt allocation cushions volatility and adds stability, balancing the growth-oriented equity portion.'},
+{t:'t12',q:'"Human life value" concept is most relevant to:',o:['Choosing an equity fund','Estimating life insurance needs','Setting the TER','Selecting a custodian'],a:1,e:'Human life value estimates the economic value of a person\u2019s future earnings \u2014 used to size life insurance cover.'},
+{t:'t12',q:'A balanced/hybrid fund can suit an investor who wants:',o:['Pure equity exposure','A single product blending growth and stability','Only debt','Only gold'],a:1,e:'Hybrid funds offer a ready equity-debt blend, useful for moderate investors wanting both growth and stability in one product.'},
+{t:'t12',q:'Why is starting goal-investing early beneficial?',o:['Markets only rise early','Smaller regular sums can compound to large corpora over time','Taxes are lower when young','Returns are guaranteed'],a:1,e:'An early start lets compounding work longer, so even modest regular investments can grow into a sizeable corpus.'},
+{t:'t12',q:'The suitability of a recommendation is judged against:',o:['The distributor\u2019s targets','The investor\u2019s goals, horizon and risk profile','The newest scheme launch','The highest past return'],a:1,e:'Suitability always references the investor\u2019s own goals, horizon and risk profile \u2014 not sales targets or past performance alone.'},
+{t:'t12',q:'A key reason to diversify across asset classes in a plan is:',o:['To guarantee profit','Different assets perform differently across cycles, smoothing outcomes','To increase fees','To avoid KYC'],a:1,e:'Asset classes behave differently in different conditions; combining them smooths the portfolio\u2019s ride and manages risk.'},
+{t:'t12',q:'For a child\u2019s education goal 15 years away, a suitable initial tilt is:',o:['Mostly liquid funds','Equity-oriented, shifting to safer assets as the goal nears','100% gold','Fixed deposits only'],a:1,e:'A long horizon favours equity early for growth, with a gradual shift to safer assets as the goal date approaches.'},
+{t:'t12',q:'A "core and satellite" portfolio approach uses:',o:['Only one fund','A stable core (e.g. diversified/index) plus smaller satellite bets','100% sectoral funds','Only debt'],a:1,e:'Core-satellite combines a stable diversified core with smaller, higher-conviction satellite positions for incremental returns.'},
+{t:'t12',q:'Cash-flow planning helps an investor by:',o:['Eliminating expenses','Understanding income vs expenses to determine investible surplus','Guaranteeing returns','Avoiding all risk'],a:1,e:'Mapping income and expenses reveals the surplus available to invest towards goals \u2014 the foundation of a workable plan.'},
+{t:'t12',q:'The recommended treatment of windfalls (bonus, inheritance) in planning is to:',o:['Spend immediately','Allocate towards goals/contingency per the plan','Keep idle in cash forever','Gamble it'],a:1,e:'Windfalls are best deployed towards goals, debt reduction or contingency reserves, consistent with the overall plan.'},
+{t:'t12',q:'Which best describes "risk capacity" in planning?',o:['Willingness to take risk','The financial ability to absorb losses given one\u2019s situation','The fund\u2019s beta','The exit load'],a:1,e:'Risk capacity is the objective ability to bear risk \u2014 shaped by income stability, horizon, obligations and reserves.'},
+{t:'t12',q:'A plan that ignores liquidity needs risks:',o:['Higher returns','Being forced to redeem long-term investments at a bad time','Lower fees','Better diversification'],a:1,e:'Without adequate liquidity/contingency, investors may have to redeem long-term holdings at inopportune times, hurting outcomes.'},
+{t:'t12',q:'The main purpose of a model portfolio template is to:',o:['Replace individualised advice','Provide a disciplined, risk-profiled starting point for recommendations','Guarantee performance','Set scheme NAVs'],a:1,e:'Model portfolios give a structured, risk-profiled framework to begin from, then customise \u2014 not a one-size-fits-all guarantee.'},
+{t:'t12',q:'For a moderate investor nearing a medium-term goal, the allocation should:',o:['Increase equity sharply','Gradually de-risk towards debt as the goal approaches','Stay 100% equity','Move fully to gold'],a:1,e:'As medium-term goals approach, gradually shifting from equity to debt protects gains while retaining some growth.'},
+{t:'t12',q:'Why should distributors document the investor\u2019s risk profile?',o:['To increase commissions','To support suitable recommendations and maintain a clear record','To set the NAV','To avoid paying tax'],a:1,e:'Documenting risk profile supports suitable advice and provides a record demonstrating that recommendations matched the investor\u2019s needs.'},
+{t:'t12',q:'Which is the most appropriate vehicle for disciplined retirement accumulation over 30 years?',o:['Frequent trading','Long-term equity-oriented SIPs, de-risked near retirement','100% liquid funds','Only gold'],a:1,e:'Long-horizon retirement accumulation suits equity-oriented SIPs for growth, gradually de-risked as retirement nears.'},
+{t:'t12',q:'A financial plan\u2019s investment recommendations should flow from:',o:['The latest market tip','The investor\u2019s goals, horizon, risk profile and cash flows','The highest-commission product','The newest fund launch'],a:1,e:'Recommendations should be derived logically from the investor\u2019s goals, horizon, risk profile and surplus \u2014 the planning fundamentals.'},
+{t:'t12',q:'Over-concentration in a single stock or sector in a plan is risky because:',o:['It guarantees losses','Adverse moves in that holding can disproportionately hurt the portfolio','It increases liquidity','It reduces returns to zero'],a:1,e:'Concentration raises unsystematic risk \u2014 a single holding\u2019s poor performance can badly damage an undiversified portfolio.'},
+{t:'t12',q:'A retiree\u2019s portfolio usually balances:',o:['Only growth','Income and stability with some growth to counter inflation','Only liquidity','Only tax saving'],a:1,e:'Retirement portfolios blend income and stability with enough growth to offset inflation over a long retirement.'},
+{t:'t12',q:'The ultimate measure of a financial plan\u2019s success is:',o:['Beating every index','Whether the investor\u2019s financial goals are met','The number of funds held','The lowest possible TER'],a:1,e:'Success is defined by achievement of the investor\u2019s goals \u2014 not by beating benchmarks or holding the most funds.'},
+{t:'t12',q:'Which sequence reflects sound planning?',o:['Invest first, set goals later','Set goals and risk profile, then allocate and select products','Pick funds, then find goals','Trade, then plan'],a:1,e:'Sound planning first establishes goals and risk profile, then derives asset allocation, and only then selects specific products.'},
+];
+
+
+const TOPICS = [
+  { id:'t1',  name:'Investment Landscape', short:'Investment' },
+  { id:'t2',  name:'Concept & Role of Mutual Funds', short:'Concept & Role' },
+  { id:'t3',  name:'Legal Structure of MFs in India', short:'Legal Structure' },
+  { id:'t4',  name:'Legal & Regulatory Framework', short:'Regulation' },
+  { id:'t5',  name:'Scheme Types', short:'Scheme Types' },
+  { id:'t6',  name:'Fund Distribution & Channel Management', short:'Distribution' },
+  { id:'t7',  name:'NAV, TER, Loads & Pricing', short:'NAV & Fees' },
+  { id:'t8',  name:'Taxation of Mutual Funds', short:'Taxation' },
+  { id:'t9',  name:'Investor Services, KYC & Transactions', short:'Investor Services' },
+  { id:'t10', name:'Risk, Return & Performance', short:'Risk & Return' },
+  { id:'t11', name:'Scheme Selection', short:'Scheme Selection' },
+  { id:'t12', name:'Financial Planning & Model Portfolios', short:'Financial Planning' },
+];
+const ALL_QUESTIONS = [].concat(T1,T2,T3,T4,T5,T6,T7,T8,T9,T10,T11,T12);
+
+let store = {};
+try { store = JSON.parse(localStorage.getItem('nismva2')||'{}'); } catch(e){ store = {}; }
+function save(){ try{ localStorage.setItem('nismva2', JSON.stringify(store)); }catch(e){} }
+store.topicStats = store.topicStats || {};
+store.mockScores = store.mockScores || {};
+store.totalSeen = store.totalSeen || 0;
+store.totalCorrect = store.totalCorrect || 0;
+
+const $ = s => document.querySelector(s);
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function qByTopic(t){ return ALL_QUESTIONS.filter(q=>q.t===t); }
+
+function refreshStats(){
+  $('#stTotal').textContent = store.totalSeen;
+  $('#stAcc').textContent = store.totalSeen ? Math.round(store.totalCorrect/store.totalSeen*100)+'%' : '\u2014';
+  const best = Object.values(store.mockScores);
+  const bm = best.length ? Math.max(...best) : null;
+  const el = $('#stMock');
+  el.textContent = bm===null ? '\u2014' : bm+'%';
+  el.className = 'v ' + (bm===null?'':(bm>=50?'good':'warn'));
+}
+
+document.querySelectorAll('.mbtn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.mbtn').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    b.classList.add('active');
+    $('#'+b.dataset.v).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+function renderTopics(){
+  const g = $('#topicGrid'); g.innerHTML='';
+  TOPICS.forEach((t,i)=>{
+    const qs = qByTopic(t.id);
+    const st = store.topicStats[t.id]||{seen:0,correct:0};
+    const pct = st.seen ? Math.round(st.correct/st.seen*100) : 0;
+    const card = document.createElement('div');
+    card.className='tcard';
+    card.innerHTML = `<div class="tn">${String(i+1).padStart(2,'0')}</div>
+      <h3>${t.name}</h3>
+      <div class="meta"><span>${qs.length} questions</span><span>${st.seen?pct+'% acc':'not started'}</span></div>
+      <div class="bar"><i style="width:${pct}%"></i></div>`;
+    card.addEventListener('click',()=>startQuiz('topic',t.id));
+    g.appendChild(card);
+  });
+}
+
+// 10 mocks: mix of sizes scaled to the 100Q/120min (1.2 min/Q) ratio
+const MOCKS = [
+  {id:'m1', name:'Mock 1', n:50, mins:60},
+  {id:'m2', name:'Mock 2', n:50, mins:60},
+  {id:'m3', name:'Mock 3', n:50, mins:60},
+  {id:'m4', name:'Mock 4', n:60, mins:72},
+  {id:'m5', name:'Mock 5', n:60, mins:72},
+  {id:'m6', name:'Mock 6', n:60, mins:72},
+  {id:'m7', name:'Mock 7', n:75, mins:90},
+  {id:'m8', name:'Mock 8', n:75, mins:90},
+  {id:'m9', name:'Mock 9 \u2014 Full length', n:100, mins:120},
+  {id:'m10', name:'Mock 10 \u2014 Full length', n:100, mins:120},
+];
+function renderMocks(){
+  const l = $('#mockList'); l.innerHTML='';
+  MOCKS.forEach(m=>{
+    const best = store.mockScores[m.id];
+    const card=document.createElement('div');
+    card.className='mock-card';
+    card.innerHTML=`<div class="mi"><h3>${m.name}</h3><p>${m.n} questions \u00b7 ${m.mins} min \u00b7 50% to pass</p></div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span class="badge ${best!==undefined?'done':'new'}">${best!==undefined?'best '+best+'%':'not taken'}</span>
+        <button class="btn primary">Start</button>
+      </div>`;
+    card.querySelector('button').addEventListener('click',()=>startQuiz('mock',m.id));
+    l.appendChild(card);
+  });
+}
+
+let Q = null;
+function startQuiz(kind, id){
+  let pool, title, timed=false, mins=0;
+  if(kind==='topic'){
+    pool = shuffle(qByTopic(id));
+    title = TOPICS.find(t=>t.id===id).name;
+  } else {
+    const m = MOCKS.find(x=>x.id===id);
+    pool = shuffle(ALL_QUESTIONS).slice(0, m.n);
+    title = m.name; timed=true; mins=m.mins;
+  }
+  const items = pool.map(q=>{
+    const order = shuffle([0,1,2,3]);
+    return {q, order, correct: order.indexOf(q.a), picked:null, counted:false};
+  });
+  Q = {kind, id, title, items, idx:0, timed, secLeft:mins*60, timer:null};
+  buildQuizView();
+  if(timed) startTimer();
+}
+
+function buildQuizView(){
+  let v = $('#vQuiz');
+  if(!v){ v=document.createElement('section'); v.id='vQuiz'; v.className='view'; $('.wrap').insertBefore(v, $('footer')); }
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.mbtn').forEach(x=>x.classList.remove('active'));
+  v.classList.add('active');
+  renderQuestion();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function startTimer(){
+  clearInterval(Q.timer);
+  Q.timer=setInterval(()=>{
+    Q.secLeft--;
+    const t=$('#timer');
+    if(t){
+      const m=Math.floor(Q.secLeft/60), s=Q.secLeft%60;
+      t.textContent=`${m}:${String(s).padStart(2,'0')}`;
+      t.classList.toggle('danger', Q.secLeft<120);
+    }
+    if(Q.secLeft<=0){ clearInterval(Q.timer); finishQuiz(); }
+  },1000);
+}
+
+function renderQuestion(){
+  const v=$('#vQuiz');
+  const it=Q.items[Q.idx];
+  const isMock=Q.timed;
+  const answered = it.picked!==null;
+  const timerHtml = Q.timed ? `<span class="timer" id="timer">${Math.floor(Q.secLeft/60)}:${String(Q.secLeft%60).padStart(2,'0')}</span>` : '';
+  const optsHtml = it.order.map((origIdx,pos)=>{
+    const letter='ABCD'[pos];
+    let cls='opt';
+    if(!isMock && answered){
+      if(pos===it.correct) cls+=' correct';
+      else if(pos===it.picked) cls+=' wrong';
+      cls+=' disabled';
+    } else if(answered && pos===it.picked){ cls+=' sel'; }
+    return `<div class="${cls}" data-pos="${pos}"><span class="k">${letter}</span><span>${it.q.o[origIdx]}</span></div>`;
+  }).join('');
+  let explainHtml='';
+  if(!isMock && answered){
+    const ok = it.picked===it.correct;
+    explainHtml=`<div class="explain show ${ok?'ok':'no'}"><span class="lab">${ok?'Correct':'Not quite'}</span>${it.q.e}</div>`;
+  }
+  const progress = Math.round((Q.idx)/Q.items.length*100);
+  v.innerHTML=`
+    <div class="quizhead">
+      <div class="qt">${Q.title}</div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span class="qcount">Q ${Q.idx+1} / ${Q.items.length}</span>${timerHtml}
+      </div>
+    </div>
+    <div class="progress"><i style="width:${progress}%"></i></div>
+    <div class="qbox">
+      <div class="qtext"><span class="qnum">${String(Q.idx+1).padStart(2,'0')}</span>${it.q.q}</div>
+      <div class="opts" id="opts">${optsHtml}</div>
+      ${explainHtml}
+    </div>
+    <div class="navrow">
+      <button class="btn ghost" id="prevBtn" ${Q.idx===0?'disabled':''}>\u2190 Previous</button>
+      <button class="btn primary" id="nextBtn">${Q.idx===Q.items.length-1?'Finish \u2192':'Next \u2192'}</button>
+    </div>`;
+  v.querySelectorAll('.opt').forEach(o=>{
+    o.addEventListener('click',()=>{
+      const pos=+o.dataset.pos;
+      if(!isMock && it.picked!==null) return;
+      it.picked=pos;
+      if(!isMock){
+        if(!it.counted){
+          it.counted=true;
+          store.totalSeen++; const st=store.topicStats[it.q.t]||{seen:0,correct:0};
+          st.seen++; if(pos===it.correct){store.totalCorrect++; st.correct++;}
+          store.topicStats[it.q.t]=st; save(); refreshStats(); renderTopics();
+        }
+        renderQuestion();
+      } else {
+        v.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));
+        o.classList.add('sel');
+      }
+    });
+  });
+  $('#prevBtn')?.addEventListener('click',()=>{ if(Q.idx>0){Q.idx--;renderQuestion();} });
+  $('#nextBtn')?.addEventListener('click',()=>{
+    if(Q.idx<Q.items.length-1){Q.idx++;renderQuestion();}
+    else finishQuiz();
+  });
+}
+
+function finishQuiz(){
+  if(Q.timer) clearInterval(Q.timer);
+  const total=Q.items.length;
+  const correct=Q.items.filter(it=>it.picked===it.correct).length;
+  const pct=Math.round(correct/total*100);
+  const pass=pct>=50;
+  if(Q.kind==='mock'){
+    const prev=store.mockScores[Q.id];
+    if(prev===undefined||pct>prev) store.mockScores[Q.id]=pct;
+    Q.items.forEach(it=>{ if(it.picked!==null){ store.totalSeen++; if(it.picked===it.correct)store.totalCorrect++; } });
+    save(); refreshStats(); renderMocks();
+  }
+  const wrong=Q.items.filter(it=>it.picked!==it.correct);
+  const reviewHtml = wrong.length ? `<div class="reviewlist"><h2 style="margin-bottom:12px;">Review \u2014 ${wrong.length} to revisit</h2>`+
+    wrong.map(it=>{
+      const yourTxt = it.picked!==null ? it.q.o[it.order[it.picked]] : '(no answer)';
+      const corrTxt = it.q.o[it.q.a];
+      return `<div class="rev"><div class="rq">${it.q.q}</div>
+        <div class="ra">Your answer: <span class="y">${yourTxt}</span><br>Correct: <span class="c">${corrTxt}</span><br>
+        <span style="color:var(--ink-soft);font-size:13px;">${it.q.e}</span></div></div>`;
+    }).join('')+`</div>` : `<div class="reviewlist"><div class="rev" style="border-left-color:var(--mint);">Clean sweep \u2014 every answer correct.</div></div>`;
+  const v=$('#vQuiz');
+  v.innerHTML=`
+    <div class="result">
+      <div style="font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);">${Q.title} \u2014 result</div>
+      <div class="scorebig ${pass?'pass':'fail'}">${pct}%</div>
+      <div class="verdict ${pass?'pass':'fail'}">${pass?'Pass \u2014 above the 50% bar':'Below 50% \u2014 keep drilling'}</div>
+      <div class="rdetail">${correct} of ${total} correct${Q.kind==='mock'?' \u00b7 you\u2019re aiming for 90+, so target 80%+ here':''}</div>
+      <button class="btn primary" id="againBtn">${Q.kind==='mock'?'Retake':'Drill again'}</button>
+      <button class="btn ghost" id="backBtn" style="margin-left:8px;">Back to ${Q.kind==='mock'?'mocks':'topics'}</button>
+      ${reviewHtml}
+    </div>`;
+  $('#againBtn').addEventListener('click',()=>startQuiz(Q.kind,Q.id));
+  $('#backBtn').addEventListener('click',()=>{
+    document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+    if(Q.kind==='mock'){ $('#vMocks').classList.add('active'); document.querySelectorAll('.mbtn')[1].classList.add('active'); }
+    else { $('#vTopics').classList.add('active'); document.querySelectorAll('.mbtn')[0].classList.add('active'); }
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+renderTopics(); renderMocks(); refreshStats();
+</script>
+</body>
+</html>
